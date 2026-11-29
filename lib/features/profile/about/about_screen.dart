@@ -3,16 +3,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:odo24_mobile/core/configs/configs.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return AppScaffold(
       title: 'О приложении',
       body: Material(
@@ -34,45 +32,7 @@ class AboutScreen extends StatelessWidget {
                 onSendEmail: () => _sendEmail(context),
                 onOpenSource: () => _openGitlab(context),
               ),
-              FutureBuilder<PackageInfo>(
-                future: PackageInfo.fromPlatform(),
-                builder: (context, snap) {
-                  final version = snap.hasData
-                      ? 'Версия ${snap.data!.version}'
-                      : 'Версия …';
-                  return Column(
-                    spacing: 8,
-                    children: [
-                      Text(
-                        'Самая актуальная версия — на сайте',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.black45,
-                        ),
-                      ),
-                      Center(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                          child: Text(
-                            version,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: Colors.black45,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
+              const AppVersionWidget(),
             ],
           ),
         ),
@@ -84,63 +44,36 @@ class AboutScreen extends StatelessWidget {
     final emailLaunchUri = Uri(
       scheme: 'mailto',
       path: AppConfig.email,
-      queryParameters: {
-        'subject': 'Сервисная книжка автомобиля',
-        'body': 'Текст сообщения',
-      },
+      queryParameters: {'subject': 'Сервисная книжка автомобиля', 'body': 'Текст сообщения'},
     );
 
-    await _launchExternal(
-      context,
-      emailLaunchUri,
-      'Не удалось открыть почтовый клиент',
-    );
+    await _launchExternal(context, emailLaunchUri, 'Не удалось открыть почтовый клиент');
   }
 
   Future<void> _openGitlab(BuildContext context) async {
     final url = Uri.parse(AppConfig.gitlabURL);
-    await _launchExternal(
-      context,
-      url,
-      'Не удалось открыть ссылку',
-      external: true,
-    );
+    await _launchExternal(context, url, 'Не удалось открыть ссылку', external: true);
   }
 
   Future<void> _openSite(BuildContext context) async {
     final url = Uri.parse(AppConfig.siteURL);
-    await _launchExternal(
-      context,
-      url,
-      'Не удалось открыть ссылку',
-      external: true,
-    );
+    await _launchExternal(context, url, 'Не удалось открыть ссылку', external: true);
   }
+}
 
-  Future<void> _launchExternal(
-    BuildContext context,
-    Uri uri,
-    String errorMessage, {
-    bool external = false,
-  }) async {
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    try {
-      if (!await canLaunchUrl(uri)) {
-        messenger?.showSnackBar(SnackBar(content: Text(errorMessage)));
-        return;
-      }
-      final launched = await launchUrl(
-        uri,
-        mode: external
-            ? LaunchMode.externalApplication
-            : LaunchMode.platformDefault,
-      );
-      if (!launched) {
-        messenger?.showSnackBar(SnackBar(content: Text(errorMessage)));
-      }
-    } catch (e) {
+Future<void> _launchExternal(BuildContext context, Uri uri, String errorMessage, {bool external = false}) async {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  try {
+    if (!await canLaunchUrl(uri)) {
+      messenger?.showSnackBar(SnackBar(content: Text(errorMessage)));
+      return;
+    }
+    final launched = await launchUrl(uri, mode: external ? LaunchMode.externalApplication : LaunchMode.platformDefault);
+    if (!launched) {
       messenger?.showSnackBar(SnackBar(content: Text(errorMessage)));
     }
+  } catch (e) {
+    messenger?.showSnackBar(SnackBar(content: Text(errorMessage)));
   }
 }
 
@@ -155,9 +88,10 @@ class _HeroCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
         child: Column(
+          spacing: 6,
           children: [
             SvgPicture.asset('assets/logo_v2.svg', width: 72, height: 72),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             Text(
               'Сервисная книжка автомобиля',
               textAlign: TextAlign.center,
@@ -166,15 +100,13 @@ class _HeroCard extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            const SizedBox(height: 6),
             Text(
               'Обслуживание, пробег и расходы — всё в одном месте.',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.black54,
-                height: 1.35,
-              ),
+              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54, height: 1.35),
             ),
+            const Divider(),
+            const AppVersionWidget(),
           ],
         ),
       ),
@@ -193,10 +125,7 @@ class _SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(left: 2),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          color: Colors.black87,
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.black87, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -218,29 +147,25 @@ class _FeaturesCard extends StatelessWidget {
               icon: Icons.money_off_outlined,
               color: Color(0xFF2E7D32),
               title: 'Бесплатно и без рекламы',
-              description:
-                  'Приложение не является коммерческим, в нём нет платных функций, подписок и рекламы.',
+              description: 'Приложение не является коммерческим, в нём нет платных функций, подписок и рекламы.',
             ),
             _FeatureRow(
               icon: Icons.monitor_heart_outlined,
               color: Color(0xFF1565C0),
               title: 'Поддерживаем своими силами',
-              description:
-                  'Поддержка и развитие приложения осуществляется своими силами.\nМы сами оплачиваем аренду серверов и поддержку инфраструктуры, чтобы сервис оставался доступным для всех.',
+              description: 'Поддержка и развитие приложения осуществляется своими силами.\nМы сами оплачиваем аренду серверов и поддержку инфраструктуры, чтобы сервис оставался доступным для всех.',
             ),
             _FeatureRow(
               icon: Icons.free_breakfast_outlined,
               color: Color(0xFFC2185B),
               title: 'Делаем на энтузиазме',
-              description:
-                  'Мы создаем этот продукт на энтузиазме, чтобы упростить жизнь владельцам авто.\nПросим вас отнестись с пониманием, если на пути встретятся какие-то недоработки или ошибки.',
+              description: 'Мы создаем этот продукт на энтузиазме, чтобы упростить жизнь владельцам авто.\nПросим вас отнестись с пониманием, если на пути встретятся какие-то недоработки или ошибки.',
             ),
             _FeatureRow(
               icon: Icons.healing_outlined,
               color: Color(0xFFEF6C00),
               title: 'Помогите стать лучше',
-              description:
-                  'Вы можете помочь нам стать лучше и сообщить об ошибках или предложить новые идеи.',
+              description: 'Вы можете помочь нам стать лучше и сообщить об ошибках или предложить новые идеи.',
             ),
             _FeatureRow(
               icon: Icons.code_outlined,
@@ -262,12 +187,7 @@ class _FeatureRow extends StatelessWidget {
   final String title;
   final String description;
 
-  const _FeatureRow({
-    required this.icon,
-    required this.color,
-    required this.title,
-    required this.description,
-  });
+  const _FeatureRow({required this.icon, required this.color, required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
@@ -281,10 +201,7 @@ class _FeatureRow extends StatelessWidget {
           width: 38,
           height: 38,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(12),
-          ),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
           child: Icon(icon, size: 20, color: color),
         ),
         Expanded(
@@ -294,18 +211,9 @@ class _FeatureRow extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: Colors.black87,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: theme.textTheme.titleSmall?.copyWith(color: Colors.black87, fontWeight: FontWeight.w600),
               ),
-              Text(
-                description,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: Colors.black54,
-                  height: 1.35,
-                ),
-              ),
+              Text(description, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54, height: 1.35)),
             ],
           ),
         ),
@@ -319,23 +227,14 @@ class _ContactsCard extends StatelessWidget {
   final VoidCallback onSendEmail;
   final VoidCallback onOpenSource;
 
-  const _ContactsCard({
-    required this.onOpenSite,
-    required this.onSendEmail,
-    required this.onOpenSource,
-  });
+  const _ContactsCard({required this.onOpenSite, required this.onSendEmail, required this.onOpenSource});
 
   @override
   Widget build(BuildContext context) {
     return _AboutCard(
       child: Column(
         children: [
-          _ContactTile(
-            icon: Icons.language_rounded,
-            title: 'Сайт',
-            subtitle: AppConfig.siteURL,
-            onTap: onOpenSite,
-          ),
+          _ContactTile(icon: Icons.language_rounded, title: 'Сайт', subtitle: AppConfig.siteURL, onTap: onOpenSite),
           const _ContactDivider(),
           _ContactTile(
             icon: Icons.mail_outline_rounded,
@@ -347,10 +246,7 @@ class _ContactsCard extends StatelessWidget {
           _ContactTile(
             icon: Icons.code_rounded,
             title: 'Исходный код',
-            subtitle: AppConfig.gitlabURL.replaceFirst(
-              RegExp(r'^https?://'),
-              '',
-            ),
+            subtitle: AppConfig.gitlabURL.replaceFirst(RegExp(r'^https?://'), ''),
             onTap: onOpenSource,
           ),
         ],
@@ -365,12 +261,7 @@ class _ContactTile extends StatelessWidget {
   final String subtitle;
   final VoidCallback onTap;
 
-  const _ContactTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
+  const _ContactTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -383,18 +274,12 @@ class _ContactTile extends StatelessWidget {
         width: 38,
         height: 38,
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(12),
-        ),
+        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
         child: Icon(icon, size: 20, color: Colors.black45),
       ),
       title: Text(
         title,
-        style: theme.textTheme.titleSmall?.copyWith(
-          color: Colors.black87,
-          fontWeight: FontWeight.w600,
-        ),
+        style: theme.textTheme.titleSmall?.copyWith(color: Colors.black87, fontWeight: FontWeight.w600),
       ),
       subtitle: Text(
         subtitle,
@@ -402,11 +287,7 @@ class _ContactTile extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.bodySmall?.copyWith(color: Colors.black45),
       ),
-      trailing: const Icon(
-        Icons.open_in_new_rounded,
-        size: 18,
-        color: Colors.black26,
-      ),
+      trailing: const Icon(Icons.open_in_new_rounded, size: 18, color: Colors.black26),
     );
   }
 }
@@ -416,13 +297,7 @@ class _ContactDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Divider(
-      height: 1,
-      thickness: 1,
-      indent: 66,
-      endIndent: 16,
-      color: Color(0xFFEDEFF2),
-    );
+    return const Divider(height: 1, thickness: 1, indent: 66, endIndent: 16, color: Color(0xFFEDEFF2));
   }
 }
 
@@ -437,13 +312,7 @@ class _AboutCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 12, offset: const Offset(0, 4))],
       ),
       child: Material(
         color: Colors.white,
@@ -451,6 +320,63 @@ class _AboutCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: child,
       ),
+    );
+  }
+}
+
+class AppVersionWidget extends StatelessWidget {
+  const AppVersionWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final appVersion = AppVersionDependenciesScope.of(context).appVersion;
+    final hasNewVersion = appVersion.hasNewVersion;
+    final linkColor = ODO24LightThemeColors.active;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 8,
+      children: [
+        Text(
+          hasNewVersion
+              ? 'Доступна новая версия ${appVersion.storageVersionName}+${appVersion.storageVersionCode}'
+              : 'Самая актуальная версия — на сайте',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(color: Colors.black45),
+        ),
+        Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Text(
+              '${appVersion.currentVersionName}+${appVersion.currentVersionCode}',
+              style: theme.textTheme.labelMedium?.copyWith(color: Colors.black45, fontWeight: FontWeight.w500),
+            ),
+          ),
+        ),
+        if (hasNewVersion)
+          Center(
+            child: TextButton.icon(
+              onPressed: () =>
+                  _launchExternal(context, Uri.parse(AppConfig.siteURL), 'Не удалось открыть ссылку', external: true),
+              style: TextButton.styleFrom(
+                foregroundColor: linkColor,
+                backgroundColor: linkColor.withValues(alpha: 0.08),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: const StadiumBorder(),
+                textStyle: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w500),
+              ),
+              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              label: const Text('Обновить на сайте'),
+            ),
+          ),
+      ],
     );
   }
 }

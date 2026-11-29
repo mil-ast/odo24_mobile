@@ -9,6 +9,7 @@ import 'package:odo24_mobile/core/http/http_api.dart';
 import 'package:odo24_mobile/core/http/middlewares/json_middleware.dart';
 import 'package:odo24_mobile/core/http/middlewares/status_code_middleware.dart';
 import 'package:odo24_mobile/core/http/response_handler.dart';
+import 'package:odo24_mobile/features/cars/data/cars_data_provider.dart';
 
 void main() {
   const baseHost = 'https://1427507-cd27842.tw1.ru';
@@ -67,6 +68,24 @@ void main() {
       final res = await client.get(Uri(path: '/api/ping'));
 
       expect(res.statusCode, 200);
+    });
+  });
+
+  group('CarsDataProvider', () {
+    test('getPDF запрашивает PDF авто и возвращает его содержимое', () async {
+      final inner = MockClient((request) async {
+        expect(request.method, 'GET');
+        expect(request.url.path, '/api/42/get_pdf');
+        expect(request.headers['accept'], 'application/pdf');
+        return http.Response.bytes([0x25, 0x50, 0x44, 0x46], 200, headers: {'content-type': 'application/pdf'});
+      });
+
+      final client = AppHttpClient(inner, const [JsonContentTypeMiddleware(), StatusCodeMiddleware()]);
+      final provider = CarsDataProvider(httpClient: client);
+
+      final bytes = await provider.getPDF(42);
+
+      expect(bytes, [0x25, 0x50, 0x44, 0x46]);
     });
   });
 

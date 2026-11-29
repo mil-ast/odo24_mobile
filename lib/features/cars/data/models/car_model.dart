@@ -37,9 +37,9 @@ class CarModel implements Comparable<CarModel> {
     carExtraDataModel:
         json['car_ext_data'] == null
               ? []
-              : _cutCarExtDataList(
-                  (json['car_ext_data'] as List<dynamic>).cast<Map<String, dynamic>>(),
-                ).map((e) => CarExtraDataModel.fromJson(e)).toList()
+              : _cutCarExtDataList((json['car_ext_data'] as List<dynamic>).cast<Map<String, dynamic>>())
+                    .map((e) => CarExtraDataModel.fromJson(e))
+                    .toList()
           ..sort(),
   );
 
@@ -63,10 +63,6 @@ class CarExtraDataModel implements Comparable<CarExtraDataModel> {
     leftOdo: json['left_odo'] as int,
     groupName: json['group_name'] as String,
   );
-
-  //NextODOInformation calculateLeftODO(int carODO) {
-  //  return calculateNextODOInformation(carODO: carODO, serviceODO: odo, nextDistance: leftOdo);
-  //}
 
   @override
   int compareTo(CarExtraDataModel other) => (odo + leftOdo) - (other.odo + other.leftOdo);

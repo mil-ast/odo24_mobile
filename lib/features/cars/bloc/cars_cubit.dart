@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_states.dart';
 import 'package:odo24_mobile/features/cars/data/cars_repository.dart';
@@ -7,12 +8,13 @@ import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.
 
 class CarsCubit extends Cubit<CarsState> {
   final ICarsRepository _carsRepository;
+  final MethodChannel _methodChannel;
 
   /// Последнее состояние со списком авто: нужно, чтобы корректно вернуться
   /// к нему после закрытия диалога без изменений.
   CarsState _lastLoadedState = CarsState.ready();
 
-  CarsCubit({required this._carsRepository}) : super(CarsState.ready());
+  CarsCubit({required this._carsRepository, required this._methodChannel}) : super(CarsState.ready());
 
   @override
   void emit(CarsState state) {
@@ -48,6 +50,18 @@ class CarsCubit extends Cubit<CarsState> {
   void closeAction() {
     if (state is CarActionShowCreateDialogState) {
       emit(_lastLoadedState);
+    }
+  }
+
+  Future<void> downloadPDF(CarModel car) async {
+    try {
+      final bytes = await _carsRepository.getPDF(car.carID);
+      await _methodChannel.invokeMethod<void>('openPDF', <String, Object>{
+        'bytes': bytes,
+        'fileName': 'service_book_${car.carID}.pdf',
+      });
+    } catch (e) {
+      emit(CarsState.failure(e));
     }
   }
 

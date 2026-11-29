@@ -22,9 +22,12 @@ class CarsScreenScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final carsRepository = DependenciesScope.of(context).carsRepository;
+    final dependencies = DependenciesScope.of(context);
     return BlocProvider(
-      create: (context) => CarsCubit(carsRepository: carsRepository),
+      create: (context) => CarsCubit(
+        carsRepository: dependencies.carsRepository,
+        methodChannel: dependencies.methodChannel,
+      ),
       child: child,
     );
   }

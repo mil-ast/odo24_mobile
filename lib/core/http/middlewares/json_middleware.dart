@@ -7,7 +7,7 @@ base class JsonContentTypeMiddleware extends Middleware {
   @override
   Future<StreamedResponse> execute(BaseRequest request, NextFunction next) async {
     request.headers['content-type'] = 'application/json; charset=utf-8';
-    request.headers['accept'] = 'application/json';
+    request.headers.putIfAbsent('accept', () => 'application/json');
     return await next(request);
   }
 }

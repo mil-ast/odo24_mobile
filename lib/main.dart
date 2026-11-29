@@ -2,23 +2,20 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:odo24_mobile/core/http/http_api.dart';
 import 'package:odo24_mobile/core/http/middlewares/auth_middleware.dart';
 import 'package:odo24_mobile/core/http/middlewares/json_middleware.dart';
 import 'package:odo24_mobile/core/http/middlewares/status_code_middleware.dart';
-import 'package:odo24_mobile/core/theme/odo24_theme.dart';
 import 'package:odo24_mobile/data/auth/auth_data_provider.dart';
 import 'package:odo24_mobile/data/auth/auth_repository.dart';
 import 'package:odo24_mobile/data/auth/auth_service.dart';
-import 'package:odo24_mobile/features/auth_guard.dart';
+import 'package:odo24_mobile/features/app/odo24app.dart';
 import 'package:odo24_mobile/features/cars/data/cars_data_provider.dart';
 import 'package:odo24_mobile/features/cars/data/cars_repository.dart';
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/groups/data/groups_data_provider.dart';
 import 'package:odo24_mobile/features/groups/data/groups_repository.dart';
-import 'package:odo24_mobile/features/home/home_screen.dart';
 import 'package:odo24_mobile/features/services/data/services_provider.dart';
 import 'package:odo24_mobile/features/services/data/services_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,29 +78,4 @@ void main() async {
       debugPrint('Err: $error\r\n\r\n$stack');
     },
   );
-}
-
-class Odo24App extends StatelessWidget {
-  static final navigatorKey = GlobalKey<NavigatorState>();
-
-  const Odo24App({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ODO24.mobile',
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      theme: ODO24Theme.lightTheme,
-      debugShowMaterialGrid: false,
-      localizationsDelegates: const [
-        GlobalWidgetsLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: const [Locale('ru', 'RU')],
-      locale: const Locale('ru', 'RU'),
-      home: AuthGuard(child: HomeScreen.create()),
-    );
-  }
 }
