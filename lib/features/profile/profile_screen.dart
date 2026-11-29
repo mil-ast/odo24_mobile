@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
+import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/profile/about/about_screen.dart';
 import 'package:odo24_mobile/features/profile/change_password/change_password_screen.dart';
@@ -12,6 +13,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final dependencies = DependenciesScope.of(context);
     final theme = Theme.of(context);
+    final hasNewVersion = AppVersionDependenciesScope.of(context).appVersion.hasNewVersion;
 
     return AppScaffold(
       title: 'Профиль',
@@ -32,7 +34,15 @@ class ProfileScreen extends StatelessWidget {
               ListTile(
                 tileColor: Colors.white,
                 title: const Text('О приложении'),
-                leading: const Icon(Icons.app_shortcut_rounded),
+                subtitle: hasNewVersion
+                    ? Text(
+                        'Доступна новая версия',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                      )
+                    : null,
+                leading: hasNewVersion
+                    ? const Badge(child: Icon(Icons.app_shortcut_rounded))
+                    : const Icon(Icons.app_shortcut_rounded),
                 onTap: () {
                   Navigator.of(context).push<void>(MaterialPageRoute(builder: (context) => const AboutScreen()));
                 },

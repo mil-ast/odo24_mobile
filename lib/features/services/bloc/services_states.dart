@@ -1,16 +1,5 @@
 part of './services_cubit.dart';
 
-class NextODOInformation {
-  final double factor;
-  final int leftDistance;
-  final NextODOInformationColorLevel colorLevel;
-  const NextODOInformation(this.leftDistance, this.factor, this.colorLevel);
-
-  String toStringLeftDistancePercent() {
-    return '${(factor * 100).round()}%';
-  }
-}
-
 sealed class ServicesState {
   const ServicesState();
 
@@ -39,8 +28,8 @@ class ServicesFailureState extends ServicesState {
 
 class ServicesShowListState extends ServicesState {
   final List<ServiceModel> services;
-  final NextODOInformation? inform;
-  const ServicesShowListState({required this.services, required this.inform});
+  //final NextODOInformation? inform;
+  const ServicesShowListState({required this.services});
 }
 
 class ServicesActionShowUpdateDialogState extends ServicesState {

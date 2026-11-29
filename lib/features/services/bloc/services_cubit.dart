@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:odo24_mobile/core/next_odo_information_level_enum.dart';
 import 'package:odo24_mobile/features/cars/data/cars_repository.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
@@ -20,6 +19,10 @@ class ServicesCubit extends Cubit<ServicesState> {
   final CarModel selectedCar;
   final GroupModel selectedGroup;
 
+  /// Последнее состояние со списком записей: нужно, чтобы вернуться к нему
+  /// после закрытия диалога без изменений.
+  ServicesState _lastListState = const ServicesLoadingState();
+
   ServicesCubit({
     required this._servicesRepository,
     required this._carsRepository,
@@ -27,13 +30,24 @@ class ServicesCubit extends Cubit<ServicesState> {
     required this.selectedGroup,
   }) : super(const ServicesLoadingState());
 
+  @override
+  void emit(ServicesState state) {
+    if (state is ServicesShowListState) {
+      _lastListState = state;
+    }
+    super.emit(state);
+  }
+
   Future<void> getAllServices() async {
     try {
-      final services = await _servicesRepository.getByCarAndGroup(selectedCar.carID, selectedGroup.groupID);
+      final services = await _servicesRepository.getByCarAndGroup(
+        selectedCar.carID,
+        selectedGroup.groupID,
+      );
       _prepareServices(services: services);
-      final nextOdoInform = _calcNextODOInformation(services: services, selectedCar: selectedCar);
+      //final nextOdoInform = _calcNextODOInformation(services: services, selectedCar: selectedCar);
 
-      emit(ServicesShowListState(services: services, inform: nextOdoInform));
+      emit(ServicesShowListState(services: services));
     } catch (e, st) {
       super.onError(e, st);
       emit(ServicesFailureState(e));
@@ -44,7 +58,20 @@ class ServicesCubit extends Cubit<ServicesState> {
     emit(const ServicesActionShowCreateDialogState());
   }
 
-  Future<void> create(ServiceCreateRequestModel body, {bool confirmed = false}) async {
+  /// Возвращает экран из состояния диалога к последнему списку записей.
+  ///
+  /// `ServicesActionShowCreateDialogState` — const-состояние, поэтому без
+  /// сброса повторный `emit` игнорируется и FAB перестаёт открывать диалог.
+  void closeAction() {
+    if (state is ServicesActionShowCreateDialogState) {
+      emit(_lastListState);
+    }
+  }
+
+  Future<void> create(
+    ServiceCreateRequestModel body, {
+    bool confirmed = false,
+  }) async {
     try {
       final newODO = (body.odo ?? 0);
       final milleage = (newODO - selectedCar.odo).abs();
@@ -54,9 +81,15 @@ class ServicesCubit extends Cubit<ServicesState> {
         return;
       }
 
-      await _servicesRepository.create(selectedCar.carID, selectedGroup.groupID, body);
+      await _servicesRepository.create(
+        selectedCar.carID,
+        selectedGroup.groupID,
+        body,
+      );
 
-      if (milleage > 0 && (milleage < _maxMilleageForAutoUpdateODO || confirmed) && newODO > selectedCar.odo) {
+      if (milleage > 0 &&
+          (milleage < _maxMilleageForAutoUpdateODO || confirmed) &&
+          newODO > selectedCar.odo) {
         // обновить пробег авто
         try {
           await _carsRepository.updateODO(selectedCar.carID, newODO);
@@ -74,7 +107,10 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  Future<void> update({required int serviceID, required ServiceUpdateRequestModel body}) async {
+  Future<void> update({
+    required int serviceID,
+    required ServiceUpdateRequestModel body,
+  }) async {
     try {
       await _servicesRepository.update(serviceID, body);
       getAllServices();
@@ -119,7 +155,7 @@ class ServicesCubit extends Cubit<ServicesState> {
     }
   }
 
-  NextODOInformation? _calcNextODOInformation({required List<ServiceModel> services, required CarModel selectedCar}) {
+  /*NextODOInformation? _calcNextODOInformation({required List<ServiceModel> services, required CarModel selectedCar}) {
     if (services.isEmpty) {
       return null;
     }
@@ -131,37 +167,12 @@ class ServicesCubit extends Cubit<ServicesState> {
       return null;
     }
 
-    final nextOdo = lastService.odo! + lastService.nextDistance!;
-
-    int leftDistance = nextOdo - selectedCar.odo;
-    if (leftDistance < 0) {
-      leftDistance = 0;
-    }
-
-    double factor = 0;
-
-    final mileageFromStart = selectedCar.odo - lastService.odo!;
-
-    factor = mileageFromStart / lastService.nextDistance!;
-
-    if (factor > 1) {
-      factor = 1;
-    } else if (factor < 0) {
-      factor = 0;
-    }
-
-    NextODOInformationColorLevel colorLevel;
-    final rFactor = 1 - factor;
-    if (rFactor <= NextODOInformationColorLevel.alarm.factor) {
-      colorLevel = NextODOInformationColorLevel.alarm;
-    } else if (rFactor <= NextODOInformationColorLevel.warn.factor) {
-      colorLevel = NextODOInformationColorLevel.warn;
-    } else {
-      colorLevel = NextODOInformationColorLevel.normal;
-    }
-
-    return NextODOInformation(leftDistance, factor, colorLevel);
-  }
+    return calculateNextODOInformation(
+      carODO: selectedCar.odo,
+      serviceODO: lastService.odo!,
+      nextDistance: lastService.nextDistance!,
+    );
+  }*/
 
   /* void openFormCreateService() {
     emit(ServicesState.actionCreate());

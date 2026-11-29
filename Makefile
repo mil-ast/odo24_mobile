@@ -13,6 +13,8 @@ flutter_launcher_icons:
 flutter_native_splash:
 	dart run flutter_native_splash:create
 
+createScreenshot:
+	adb exec-out screencap -p > screen.png
 
 .PHONY: pg
 pg:
