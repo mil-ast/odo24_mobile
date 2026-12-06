@@ -7,31 +7,18 @@ import 'package:odo24_mobile/features/groups/data/groups_repository.dart';
 import 'package:odo24_mobile/features/services/data/services_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final class Dependencies {
-  final Client httpClient;
-  final MethodChannel methodChannel;
-  final AuthService authService;
-  final ICarsRepository carsRepository;
-  final IGroupsRepository groupsRepository;
-  final IServicesRepository servicesRepository;
-  final SharedPreferences sharedPreferences;
+final class const Dependencies({
+  required final Client httpClient,
+  required final SharedPreferences sharedPreferences,
+  required final MethodChannel methodChannel,
+  required final AuthService authService,
+  required final ICarsRepository carsRepository,
+  required final IGroupsRepository groupsRepository,
+  required final IServicesRepository servicesRepository,
+}) {}
 
-  const Dependencies({
-    required this.httpClient,
-    required this.sharedPreferences,
-    required this.methodChannel,
-    required this.authService,
-    required this.carsRepository,
-    required this.groupsRepository,
-    required this.servicesRepository,
-  });
-}
-
-class DependenciesScope extends InheritedWidget {
-  const DependenciesScope({required super.child, required this.dependencies, super.key});
-
-  final Dependencies dependencies;
-
+class const DependenciesScope({required super.child, required final Dependencies dependencies, super.key})
+    extends InheritedWidget {
   static Dependencies? maybeOf(BuildContext context) {
     return context.getInheritedWidgetOfExactType<DependenciesScope>()?.dependencies;
   }

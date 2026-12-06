@@ -6,12 +6,8 @@ import 'package:odo24_mobile/core/shared_widgets/meta_chip.dart';
 import 'package:odo24_mobile/features/services/bloc/services_cubit.dart';
 import 'package:odo24_mobile/features/services/data/models/service_model.dart';
 
-class ServiceItemWidget extends StatelessWidget {
+class const ServiceItemWidget(final ServiceModel service, {super.key}) extends StatelessWidget {
   static const _priceColor = Color(0xFF2E7D32);
-
-  final ServiceModel service;
-
-  const ServiceItemWidget(this.service, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +19,7 @@ class ServiceItemWidget extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 12, offset: const Offset(0, 4))],
       ),
       child: Material(
         color: Colors.white,
@@ -65,10 +55,7 @@ class ServiceItemWidget extends StatelessWidget {
                         runSpacing: 6,
                         children: [
                           if (service.odo != null)
-                            MetaChip(
-                              icon: Icons.speed_rounded,
-                              label: '${service.odo!.format()} км',
-                            ),
+                            MetaChip(icon: Icons.speed_rounded, label: '${service.odo!.format()} км'),
                           if (service.price != null)
                             MetaChip(
                               icon: Icons.payments_outlined,
@@ -82,10 +69,7 @@ class ServiceItemWidget extends StatelessWidget {
                         description,
                         maxLines: 4,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Colors.black54,
-                          height: 1.35,
-                        ),
+                        style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54, height: 1.35),
                       ),
                   ],
                 ),
@@ -99,30 +83,24 @@ class ServiceItemWidget extends StatelessWidget {
   }
 }
 
-class _ServiceAvatar extends StatelessWidget {
-  const _ServiceAvatar();
-
+class const _ServiceAvatar() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
       width: 48,
       height: 48,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(14),
-      ),
+      decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(14)),
       child: const Icon(Icons.build_rounded, size: 25, color: Colors.black38),
     );
   }
 }
 
-class ServiceItemSeparatorWidget extends StatelessWidget {
+class const ServiceItemSeparatorWidget({
   /// Пройденное расстояние с предыдущего обслуживания.
-  final int? serviceDistance;
-
-  const ServiceItemSeparatorWidget({required this.serviceDistance, super.key});
-
+  required final int? serviceDistance,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -134,50 +112,30 @@ class ServiceItemSeparatorWidget extends StatelessWidget {
           : Row(
               spacing: 10,
               children: [
-                const Expanded(
-                  child: Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: Color(0xFFE1E3E6),
-                  ),
-                ),
+                const Expanded(child: Divider(height: 1, thickness: 1, color: Color(0xFFE1E3E6))),
                 Row(
                   spacing: 4,
                   children: [
-                    const Icon(
-                      Icons.south_rounded,
-                      size: 14,
-                      color: Colors.black38,
-                    ),
+                    const Icon(Icons.south_rounded, size: 14, color: Colors.black38),
                     Text(
                       'Пройдено ${serviceDistance!.format()} км',
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: Colors.black45,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: theme.textTheme.labelMedium?.copyWith(color: Colors.black45, fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
-                const Expanded(
-                  child: Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: Color(0xFFE1E3E6),
-                  ),
-                ),
+                const Expanded(child: Divider(height: 1, thickness: 1, color: Color(0xFFE1E3E6))),
               ],
             ),
     );
   }
 }
 
-enum _ServiceAction { edit, delete }
+enum _ServiceAction() {
+  edit,
+  delete,
+}
 
-class _ServiceActionsMenu extends StatelessWidget {
-  final ServiceModel service;
-
-  const _ServiceActionsMenu({required this.service});
-
+class const _ServiceActionsMenu({required final ServiceModel service}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<_ServiceAction>(
@@ -196,10 +154,7 @@ class _ServiceActionsMenu extends StatelessWidget {
         PopupMenuItem(
           value: _ServiceAction.edit,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: const Row(
-            spacing: 12,
-            children: [Icon(Icons.edit_outlined), Text('Изменить')],
-          ),
+          child: const Row(spacing: 12, children: [Icon(Icons.edit_outlined), Text('Изменить')]),
         ),
         PopupMenuItem(
           value: _ServiceAction.delete,

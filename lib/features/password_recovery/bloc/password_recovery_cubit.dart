@@ -8,13 +8,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 part 'password_recovery_states.dart';
 
-class PasswordRecoveryCubit extends Cubit<PasswordRecoveryState> {
+class PasswordRecoveryCubit({
+  required final AuthService _authService,
+  required final SharedPreferences _sharedPreferences,
+}) extends Cubit<PasswordRecoveryState> {
   static const String _spKeyTimeSendCode = 'spKeyTimeSendCode';
-  final AuthService _authService;
-  final SharedPreferences _sharedPreferences;
-
-  PasswordRecoveryCubit({required this._authService, required this._sharedPreferences})
-    : super(const PasswordRecoveryState.ready());
+  this : super(const PasswordRecoveryState.ready());
 
   Future<void> submitForm({required String email, required String password}) async {
     try {

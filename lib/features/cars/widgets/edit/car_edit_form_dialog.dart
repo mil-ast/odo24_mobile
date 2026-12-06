@@ -7,16 +7,12 @@ import 'package:odo24_mobile/features/cars/bloc/cars_states.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.dart';
 
-class CarEditDialog extends StatefulWidget {
-  final CarModel car;
-
-  const CarEditDialog({required this.car, super.key});
-
+class const CarEditDialog({required final CarModel car, super.key}) extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _CarEditState();
 }
 
-class _CarEditState extends State<CarEditDialog> {
+class _CarEditState() extends State<CarEditDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
   late final TextEditingController _odoController;
@@ -24,12 +20,8 @@ class _CarEditState extends State<CarEditDialog> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController.fromValue(
-      TextEditingValue(text: widget.car.name),
-    );
-    _odoController = TextEditingController.fromValue(
-      TextEditingValue(text: widget.car.odo.toString()),
-    );
+    _nameController = TextEditingController.fromValue(TextEditingValue(text: widget.car.name));
+    _odoController = TextEditingController.fromValue(TextEditingValue(text: widget.car.odo.toString()));
   }
 
   @override
@@ -81,9 +73,7 @@ class _CarEditState extends State<CarEditDialog> {
               prefixIcon: Icon(Icons.speed_rounded),
               suffixText: 'км',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? input) {
               if (input == null || input.isEmpty) {
                 return 'Укажите пробег авто';
@@ -114,11 +104,8 @@ class _CarEditState extends State<CarEditDialog> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 

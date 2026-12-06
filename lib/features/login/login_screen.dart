@@ -12,9 +12,7 @@ import 'package:odo24_mobile/features/password_recovery/password_recovery_screen
 import 'package:odo24_mobile/features/profile/about/about_screen.dart';
 import 'package:odo24_mobile/features/register/register_screen.dart';
 
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
-
+class const LoginScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dependencies = DependenciesScope.of(context);
@@ -33,14 +31,12 @@ class LoginScreen extends StatelessWidget {
   }
 }
 
-class LoginWidget extends StatefulWidget {
-  const LoginWidget({super.key});
-
+class const LoginWidget({super.key}) extends StatefulWidget {
   @override
   LoginScreenState createState() => LoginScreenState();
 }
 
-class LoginScreenState extends State<LoginWidget> {
+class LoginScreenState() extends State<LoginWidget> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _loginController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -218,9 +214,7 @@ class LoginScreenState extends State<LoginWidget> {
   }
 }
 
-class _LoginHeroCard extends StatelessWidget {
-  const _LoginHeroCard();
-
+class const _LoginHeroCard() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

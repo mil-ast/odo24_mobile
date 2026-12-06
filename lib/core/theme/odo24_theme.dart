@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import './color_scheme.dart';
 
-abstract class ODO24Theme {
+abstract class ODO24Theme() {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
@@ -40,9 +40,8 @@ abstract class ODO24Theme {
         ),
       ),
       buttonTheme: ButtonThemeData(
-        colorScheme: ColorScheme.fromSwatch(
-          primarySwatch: Colors.deepPurple,
-        ).copyWith(secondary: const Color(0xff2d3036), primary: ODO24LightThemeColors.primary),
+        colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.deepPurple)
+            .copyWith(secondary: const Color(0xff2d3036), primary: ODO24LightThemeColors.primary),
       ),
       cardTheme: CardThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),

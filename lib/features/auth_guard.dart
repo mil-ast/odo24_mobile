@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:odo24_mobile/data/auth/auth_service.dart';
 import 'package:odo24_mobile/features/login/login_screen.dart';
 
-class AuthGuard extends StatelessWidget {
-  final Widget child;
-  const AuthGuard({required this.child, super.key});
-
+class const AuthGuard({required final Widget child, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(

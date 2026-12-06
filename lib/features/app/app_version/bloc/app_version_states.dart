@@ -1,23 +1,12 @@
 part of 'app_version_cubit.dart';
 
-sealed class AppVersionState {
-  const new();
-}
+sealed class const AppVersionState();
 
-class AppVersionLoadingState extends AppVersionState {
-  const new();
-}
+class const AppVersionLoadingState() extends AppVersionState;
 
-class AppVersionInfoState extends AppVersionState {
-  final String currentVersionName;
-  final int currentVersionCode;
-  final String? storageVersionName;
-  final int? storageVersionCode;
-
-  const new({
-    required this.currentVersionName,
-    required this.currentVersionCode,
-    this.storageVersionName,
-    this.storageVersionCode,
-  });
-}
+class const AppVersionInfoState({
+  required final String currentVersionName,
+  required final int currentVersionCode,
+  final String? storageVersionName,
+  final int? storageVersionCode,
+}) extends AppVersionState {}

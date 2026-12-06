@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
 
-class AppCardTitle extends StatelessWidget {
-  final String title;
-  final Color? titleColor;
-  final Color? backgroundColor;
-  final Widget? action;
-  const AppCardTitle({
-    required this.title,
-    this.action,
-    this.titleColor = Colors.white,
-    this.backgroundColor,
-    super.key,
-  });
-
+class const AppCardTitle({
+  required final String title,
+  final Widget? action,
+  final Color? titleColor = Colors.white,
+  final Color? backgroundColor,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -37,12 +31,7 @@ class AppCardTitle extends StatelessWidget {
   }
 }
 
-class AppCard extends StatelessWidget {
-  final AppCardTitle? title;
-  final Widget? child;
-
-  const AppCard({this.title, this.child, super.key});
-
+class const AppCard({final AppCardTitle? title, final Widget? child, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(

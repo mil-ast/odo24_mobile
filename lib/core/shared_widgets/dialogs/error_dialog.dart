@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
-Future<void> showErrorDialog(
-  BuildContext context, {
-  required String title,
-  required String message,
-}) {
+Future<void> showErrorDialog(BuildContext context, {required String title, required String message}) {
   return showDialog<void>(
     context: context,
     builder: (context) => Dialog(
@@ -19,12 +15,8 @@ Future<void> showErrorDialog(
   );
 }
 
-class ErrorDialog extends StatelessWidget {
-  final String title;
-  final String message;
-
-  const ErrorDialog({super.key, required this.title, required this.message});
-
+class const ErrorDialog({super.key, required final String title, required final String message})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -48,11 +40,7 @@ class ErrorDialog extends StatelessWidget {
                   color: accent.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(
-                  Icons.error_outline_rounded,
-                  size: 24,
-                  color: accent,
-                ),
+                child: Icon(Icons.error_outline_rounded, size: 24, color: accent),
               ),
               Expanded(
                 child: Column(
@@ -66,13 +54,7 @@ class ErrorDialog extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(
-                      message,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.black54,
-                        height: 1.35,
-                      ),
-                    ),
+                    Text(message, style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54, height: 1.35)),
                   ],
                 ),
               ),
@@ -81,10 +63,7 @@ class ErrorDialog extends StatelessWidget {
           const SizedBox(height: 20),
           Align(
             alignment: Alignment.centerRight,
-            child: FilledButton(
-              onPressed: Navigator.of(context).pop,
-              child: const Text('Понятно'),
-            ),
+            child: FilledButton(onPressed: Navigator.of(context).pop, child: const Text('Понятно')),
           ),
         ],
       ),

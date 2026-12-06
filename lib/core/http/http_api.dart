@@ -10,20 +10,18 @@ import 'package:odo24_mobile/core/http/middlewares/middleware.dart';
 import 'package:odo24_mobile/core/http/models/json_serializable_interface.dart';
 import 'package:odo24_mobile/core/http/network_error.dart';
 
-class AppHttpClient extends BaseClient {
-  final Client _inner;
+class AppHttpClient(
+  final Client _inner,
+  List<Middleware> middlewares, {
+  final Duration _perHostTimeout = const Duration(seconds: 5),
+  Set<String> hosts = AppConfig.baseHosts,
+}) extends BaseClient {
   final List<String> _hosts;
-  final Duration _perHostTimeout;
   late final NextFunction _pipeline;
   // Подсказка: индекс хоста, который успешно отвечал в последний раз.
   int _activeHostIndex = 0;
 
-  AppHttpClient(
-    this._inner,
-    List<Middleware> middlewares, {
-    this._perHostTimeout = const Duration(seconds: 5),
-    Set<String> hosts = AppConfig.baseHosts,
-  }) : _hosts = hosts.isEmpty ? List.unmodifiable([AppConfig.baseHost]) : List.unmodifiable(hosts) {
+  this : _hosts = hosts.isEmpty ? List.unmodifiable([AppConfig.baseHost]) : List.unmodifiable(hosts) {
     // Собираем цепочку вызовов в один пайплайн
     _pipeline = middlewares.reversed.fold(
       (BaseRequest request) => _inner.send(request),
@@ -128,7 +126,7 @@ class AppHttpClient extends BaseClient {
   }
 }
 
-class HttpAPI {
+class HttpAPI() {
   static Client newHttpClient() {
     if (Platform.isAndroid) {
       final engine = CronetEngine.build(

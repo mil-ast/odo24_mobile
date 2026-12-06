@@ -4,14 +4,12 @@ import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/features/groups/bloc/groups_cubit.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_create_request_model.dart';
 
-class FirstGroupCreateWidget extends StatefulWidget {
-  const FirstGroupCreateWidget({super.key});
-
+class const FirstGroupCreateWidget({super.key}) extends StatefulWidget {
   @override
   State<FirstGroupCreateWidget> createState() => _FirstGroupCreateWidgetState();
 }
 
-class _FirstGroupCreateWidgetState extends State<FirstGroupCreateWidget> {
+class _FirstGroupCreateWidgetState() extends State<FirstGroupCreateWidget> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController.fromValue(
     const TextEditingValue(text: 'Моторное масло'),
@@ -29,8 +27,7 @@ class _FirstGroupCreateWidgetState extends State<FirstGroupCreateWidget> {
       formKey: _formKey,
       icon: Icons.category_rounded,
       title: 'Добавить группу',
-      description:
-          'Пока нет ни одной группы. Создайте первую — например, «Моторное масло».',
+      description: 'Пока нет ни одной группы. Создайте первую — например, «Моторное масло».',
       children: [
         TextFormField(
           controller: _nameController,
@@ -38,10 +35,7 @@ class _FirstGroupCreateWidgetState extends State<FirstGroupCreateWidget> {
           keyboardType: TextInputType.text,
           textInputAction: TextInputAction.done,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(
-            labelText: 'Название группы',
-            prefixIcon: Icon(Icons.category_outlined),
-          ),
+          decoration: const InputDecoration(labelText: 'Название группы', prefixIcon: Icon(Icons.category_outlined)),
           validator: (String? name) {
             final length = name?.trim().length ?? 0;
             if (length < 3) {
@@ -67,11 +61,8 @@ class _FirstGroupCreateWidgetState extends State<FirstGroupCreateWidget> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 

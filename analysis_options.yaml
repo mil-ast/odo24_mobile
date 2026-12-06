@@ -23,8 +23,13 @@ linter:
   # producing the lint.
   rules:
     prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+    use_primary_constructors: true
+    use_declaring_parameters: true
 
 analyzer:
+  errors:
+    use_primary_constructors: error
+    use_declaring_parameters: error
   exclude:
     - lib/**.g.dart
     - lib/**.mock.dart

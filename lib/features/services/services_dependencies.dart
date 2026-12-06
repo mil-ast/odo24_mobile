@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
 
-final class ServicesDependencies {
-  final CarModel selectedCar;
-  final GroupModel selectedGroup;
-  const ServicesDependencies({required this.selectedCar, required this.selectedGroup});
-}
+final class const ServicesDependencies({
+  required final CarModel selectedCar,
+  required final GroupModel selectedGroup,
+}) {}
 
-class ServicesDependenciesScope extends InheritedWidget {
-  const ServicesDependenciesScope({required super.child, required this.dependencies, super.key});
-
-  final ServicesDependencies dependencies;
-
+class const ServicesDependenciesScope({
+  required super.child,
+  required final ServicesDependencies dependencies,
+  super.key,
+}) extends InheritedWidget {
   static ServicesDependencies? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<ServicesDependenciesScope>()?.dependencies;
   }

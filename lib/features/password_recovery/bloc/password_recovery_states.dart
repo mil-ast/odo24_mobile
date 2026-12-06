@@ -1,8 +1,6 @@
 part of 'password_recovery_cubit.dart';
 
-sealed class PasswordRecoveryState {
-  const PasswordRecoveryState();
-
+sealed class const PasswordRecoveryState() {
   const factory PasswordRecoveryState.ready() = PasswordRecoveryReadyState;
   const factory PasswordRecoveryState.waiting() = PasswordRecoveryWaitingState;
 
@@ -20,28 +18,17 @@ sealed class PasswordRecoveryState {
   bool get hasError => this is PasswordRecoveryFailureState;
 }
 
-final class PasswordRecoveryReadyState extends PasswordRecoveryState {
-  const PasswordRecoveryReadyState();
-}
+final class const PasswordRecoveryReadyState() extends PasswordRecoveryState;
 
 // код подтверждения успешно отправлен
-final class PasswordRecoveryFormCodeSentSuccessfullyState extends PasswordRecoveryState {
-  final String email;
-  final String password;
-  const PasswordRecoveryFormCodeSentSuccessfullyState({required this.email, required this.password});
-}
+final class const PasswordRecoveryFormCodeSentSuccessfullyState({
+  required final String email,
+  required final String password,
+}) extends PasswordRecoveryState {}
 
 // восстановление пароля успешно
-final class PasswordRecoveryFormSuccessfullState extends PasswordRecoveryState {
-  const PasswordRecoveryFormSuccessfullState();
-}
+final class const PasswordRecoveryFormSuccessfullState() extends PasswordRecoveryState;
 
-final class PasswordRecoveryWaitingState extends PasswordRecoveryState {
-  const PasswordRecoveryWaitingState();
-}
+final class const PasswordRecoveryWaitingState() extends PasswordRecoveryState;
 
-final class PasswordRecoveryFailureState extends PasswordRecoveryState {
-  final String message;
-
-  const PasswordRecoveryFailureState(this.message);
-}
+final class const PasswordRecoveryFailureState(final String message) extends PasswordRecoveryState {}

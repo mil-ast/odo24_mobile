@@ -4,10 +4,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 part 'app_version_states.dart';
 
-class AppVersionCubit extends Cubit<AppVersionState> {
-  final AppVersionRepository _appVersionRepository;
-
-  new({required this._appVersionRepository}) : super(const AppVersionLoadingState());
+class AppVersionCubit({required final AppVersionRepository _appVersionRepository}) extends Cubit<AppVersionState> {
+  this : super(const AppVersionLoadingState());
 
   Future<void> fetchVersions() async {
     emit(const AppVersionLoadingState());

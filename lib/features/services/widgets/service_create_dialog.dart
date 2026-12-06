@@ -7,21 +7,16 @@ import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
 import 'package:odo24_mobile/features/services/bloc/services_cubit.dart';
 import 'package:odo24_mobile/features/services/data/models/service_create_request_model.dart';
 
-class ServiceCreateWidget extends StatefulWidget {
-  final CarModel selectedCar;
-  final GroupModel selectedGroup;
-
-  const ServiceCreateWidget({
-    required this.selectedCar,
-    required this.selectedGroup,
-    super.key,
-  });
-
+class const ServiceCreateWidget({
+  required final CarModel selectedCar,
+  required final GroupModel selectedGroup,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<ServiceCreateWidget> createState() => _ServiceCreateWidgetState();
 }
 
-class _ServiceCreateWidgetState extends State<ServiceCreateWidget> {
+class _ServiceCreateWidgetState() extends State<ServiceCreateWidget> {
   static const _defaultNextDistanceValue = 10000;
 
   final _formKey = GlobalKey<FormState>();
@@ -34,9 +29,7 @@ class _ServiceCreateWidgetState extends State<ServiceCreateWidget> {
   @override
   void initState() {
     super.initState();
-    _odoController = TextEditingController.fromValue(
-      TextEditingValue(text: widget.selectedCar.odo.toString()),
-    );
+    _odoController = TextEditingController.fromValue(TextEditingValue(text: widget.selectedCar.odo.toString()));
     _nextDistanceController = TextEditingController.fromValue(
       TextEditingValue(text: _defaultNextDistanceValue.toString()),
     );
@@ -78,9 +71,7 @@ class _ServiceCreateWidgetState extends State<ServiceCreateWidget> {
               prefixIcon: Icon(Icons.speed_rounded),
               suffixText: 'км',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? value) => null,
           ),
           TextFormField(
@@ -92,9 +83,7 @@ class _ServiceCreateWidgetState extends State<ServiceCreateWidget> {
               prefixIcon: Icon(Icons.update_rounded),
               suffixText: 'км',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? value) => null,
           ),
           TextFormField(
@@ -145,9 +134,7 @@ class _ServiceCreateWidgetState extends State<ServiceCreateWidget> {
               prefixIcon: Icon(Icons.payments_outlined),
               suffixText: '₽',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? value) => null,
             onFieldSubmitted: (_) => _submit(),
           ),
@@ -166,28 +153,17 @@ class _ServiceCreateWidgetState extends State<ServiceCreateWidget> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 
     final body = ServiceCreateRequestModel(
-      odo: _odoController.text.isNotEmpty
-          ? int.parse(_odoController.text)
-          : null,
-      nextDistance: _nextDistanceController.text.isNotEmpty
-          ? int.parse(_nextDistanceController.text)
-          : null,
+      odo: _odoController.text.isNotEmpty ? int.parse(_odoController.text) : null,
+      nextDistance: _nextDistanceController.text.isNotEmpty ? int.parse(_nextDistanceController.text) : null,
       dt: _dtController.text,
-      description: _descriptionController.text.isNotEmpty
-          ? _descriptionController.text
-          : null,
-      price: _priceController.text.isNotEmpty
-          ? int.parse(_priceController.text)
-          : null,
+      description: _descriptionController.text.isNotEmpty ? _descriptionController.text : null,
+      price: _priceController.text.isNotEmpty ? int.parse(_priceController.text) : null,
     );
     context.read<ServicesCubit>().create(body);
   }

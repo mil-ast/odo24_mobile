@@ -5,9 +5,7 @@ import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/profile/change_password/bloc/change_password_cubit.dart';
 
-class ChangePasswordScreen extends StatelessWidget {
-  const ChangePasswordScreen({super.key});
-
+class const ChangePasswordScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authService = DependenciesScope.of(context).authService;
@@ -18,14 +16,12 @@ class ChangePasswordScreen extends StatelessWidget {
   }
 }
 
-class _ChangePasswordWidget extends StatefulWidget {
-  const _ChangePasswordWidget();
-
+class const _ChangePasswordWidget() extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _ChangePasswordState();
 }
 
-class _ChangePasswordState extends State<_ChangePasswordWidget> {
+class _ChangePasswordState() extends State<_ChangePasswordWidget> {
   final _oldPasswordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _newPasswordConfirmController = TextEditingController();
@@ -49,9 +45,8 @@ class _ChangePasswordState extends State<_ChangePasswordWidget> {
             listener: (context, state) {
               switch (state) {
                 case ChangePasswordState.error:
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(const SnackBar(content: Text('Произошла ошибка при изменении пароля')));
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(const SnackBar(content: Text('Произошла ошибка при изменении пароля')));
                 case ChangePasswordState.successful:
                   _formKey.currentState!.reset();
 

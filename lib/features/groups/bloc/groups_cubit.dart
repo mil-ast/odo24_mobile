@@ -7,16 +7,13 @@ import 'package:odo24_mobile/features/groups/data/models/group_update_request_mo
 
 part 'groups_states.dart';
 
-class GroupsCubit extends Cubit<GroupsState> {
-  final IGroupsRepository _groupsRepository;
-  final CarModel _selectedCar;
-
+class GroupsCubit({required final IGroupsRepository _groupsRepository, required final CarModel _selectedCar})
+    extends Cubit<GroupsState> {
   /// Последнее состояние со списком групп: нужно, чтобы вернуться к нему
   /// после закрытия диалога без изменений.
   GroupsState _lastListState = GroupsState.waiting();
 
-  GroupsCubit({required this._groupsRepository, required this._selectedCar})
-    : super(GroupsState.waiting());
+  this : super(GroupsState.waiting());
 
   @override
   void emit(GroupsState state) {

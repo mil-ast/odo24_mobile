@@ -7,7 +7,7 @@ import 'package:odo24_mobile/features/cars/data/models/car_create_request_model.
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.dart';
 
-abstract interface class ICarsDataProvider {
+abstract interface class ICarsDataProvider() {
   Future<List<CarModel>> getMyCars();
   Future<CarModel?> create(CarCreateRequestModel body);
   Future<void> update(CarUpdateRequestModel body);
@@ -16,11 +16,7 @@ abstract interface class ICarsDataProvider {
   Future<Uint8List> getPDF(int carID);
 }
 
-class CarsDataProvider implements ICarsDataProvider {
-  final Client _httpClient;
-
-  CarsDataProvider({required this._httpClient});
-
+class CarsDataProvider({required final Client _httpClient}) implements ICarsDataProvider {
   @override
   Future<List<CarModel>> getMyCars() async {
     final api = _httpClient.get(Uri(path: '/api/cars_v2'));

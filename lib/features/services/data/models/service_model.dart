@@ -1,21 +1,13 @@
-class ServiceModel implements Comparable<ServiceModel> {
-  final int serviceID;
-  final int? odo;
-  final int? nextDistance;
-  final DateTime dt;
-  final String? description;
-  final int? price;
+class ServiceModel({
+  required final int serviceID,
+  required final int? odo,
+  required final int? nextDistance,
+  required final DateTime dt,
+  required final String? description,
+  required final int? price,
+}) implements Comparable<ServiceModel> {
   // осталось до следующей замены
   int? leftDistance;
-
-  ServiceModel({
-    required this.serviceID,
-    required this.odo,
-    required this.nextDistance,
-    required this.dt,
-    required this.description,
-    required this.price,
-  });
 
   ServiceModel copyWith({required DateTime dt, int? odo, int? price, int? nextDistance, String? description}) =>
       ServiceModel(

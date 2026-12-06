@@ -7,10 +7,8 @@ import 'package:odo24_mobile/data/auth/auth_service.dart';
 
 part 'register_states.dart';
 
-class RegisterCubit extends Cubit<RegisterState> {
-  final AuthService _authService;
-
-  RegisterCubit({required this._authService}) : super(RegisterState.ready());
+class RegisterCubit({required final AuthService _authService}) extends Cubit<RegisterState> {
+  this : super(RegisterState.ready());
 
   Future<void> sendRegisterCode(String email, String password) async {
     try {

@@ -4,18 +4,14 @@ import 'package:odo24_mobile/features/services/data/models/service_create_reques
 import 'package:odo24_mobile/features/services/data/models/service_model.dart';
 import 'package:odo24_mobile/features/services/data/models/service_update_request_model.dart';
 
-abstract interface class IServicesDataProvider {
+abstract interface class IServicesDataProvider() {
   Future<List<ServiceModel>> getByCarAndGroup(int carID, int groupID);
   Future<ServiceModel?> create(int carID, int groupID, ServiceCreateRequestModel service);
   Future<void> update(int serviceID, ServiceUpdateRequestModel service);
   Future<void> delete(int serviceID);
 }
 
-class ServicesDataProvider implements IServicesDataProvider {
-  final AppHttpClient _httpClient;
-
-  ServicesDataProvider({required this._httpClient});
-
+class ServicesDataProvider({required final AppHttpClient _httpClient}) implements IServicesDataProvider {
   @override
   Future<List<ServiceModel>> getByCarAndGroup(int carID, int groupID) async {
     final api = _httpClient.get(Uri(path: '/api/cars/$carID/groups/$groupID/services'));

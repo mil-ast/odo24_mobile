@@ -1,8 +1,6 @@
 part of 'groups_cubit.dart';
 
-sealed class GroupsState {
-  const GroupsState();
-
+sealed class const GroupsState() {
   factory GroupsState.waiting() = GroupsWaitingState;
   factory GroupsState.failure(Object err) = GroupsFailureState;
   factory GroupsState.loaded(List<GroupModel> groups) = GroupsLoadedState;
@@ -26,52 +24,27 @@ sealed class GroupsState {
   };
 }
 
-class GroupsWaitingState extends GroupsState {
-  const GroupsWaitingState();
-}
+class const GroupsWaitingState() extends GroupsState;
 
-class GroupsFailureState extends GroupsState {
+class GroupsFailureState(Object err) extends GroupsState {
   final String message;
-  GroupsFailureState(Object err) : message = err.toString();
+  this : message = err.toString();
 }
 
-class GroupsLoadedState extends GroupsState {
-  final List<GroupModel> groups;
+class const GroupsLoadedState(final List<GroupModel> groups) extends GroupsState {}
 
-  const GroupsLoadedState(this.groups);
-}
+class const GroupsEmptyGroupsState() extends GroupsState;
 
-class GroupsEmptyGroupsState extends GroupsState {
-  const GroupsEmptyGroupsState();
-}
+class const GroupsActionShowCreateDialogState() extends GroupsState;
 
-class GroupsActionShowCreateDialogState extends GroupsState {
-  const GroupsActionShowCreateDialogState();
-}
+class const GroupsActionShowUpdateDialogState(final GroupModel group) extends GroupsState {}
 
-class GroupsActionShowUpdateDialogState extends GroupsState {
-  final GroupModel group;
-  const GroupsActionShowUpdateDialogState(this.group);
-}
+class const GroupsOnSelectState(final GroupModel group) extends GroupsState {}
 
-class GroupsOnSelectState extends GroupsState {
-  final GroupModel group;
-  const GroupsOnSelectState(this.group);
-}
+class const GroupsCreateSuccessState() extends GroupsState;
 
-class GroupsCreateSuccessState extends GroupsState {
-  const GroupsCreateSuccessState();
-}
+class const GroupsUpdateSuccessState() extends GroupsState;
 
-class GroupsUpdateSuccessState extends GroupsState {
-  const GroupsUpdateSuccessState();
-}
+class const GroupsDeleteSuccessState() extends GroupsState;
 
-class GroupsDeleteSuccessState extends GroupsState {
-  const GroupsDeleteSuccessState();
-}
-
-class GroupsDeleteShowConfirmDialogState extends GroupsState {
-  final GroupModel group;
-  const GroupsDeleteShowConfirmDialogState(this.group);
-}
+class const GroupsDeleteShowConfirmDialogState(final GroupModel group) extends GroupsState {}

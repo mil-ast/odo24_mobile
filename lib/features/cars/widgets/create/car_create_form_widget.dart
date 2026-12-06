@@ -5,14 +5,12 @@ import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_cubit.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_create_request_model.dart';
 
-class CarCreateFormWidget extends StatefulWidget {
-  const CarCreateFormWidget({super.key});
-
+class const CarCreateFormWidget({super.key}) extends StatefulWidget {
   @override
   CarCreateFormState createState() => CarCreateFormState();
 }
 
-class CarCreateFormState extends State<CarCreateFormWidget> {
+class CarCreateFormState() extends State<CarCreateFormWidget> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _odoController = TextEditingController();
@@ -63,9 +61,7 @@ class CarCreateFormState extends State<CarCreateFormWidget> {
             prefixIcon: Icon(Icons.speed_rounded),
             suffixText: 'км',
           ),
-          inputFormatters: <TextInputFormatter>[
-            FilteringTextInputFormatter.digitsOnly,
-          ],
+          inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
           validator: (String? input) {
             if (input == null || input.isEmpty) {
               return 'Укажите пробег авто';
@@ -82,11 +78,7 @@ class CarCreateFormState extends State<CarCreateFormWidget> {
           onFieldSubmitted: (_) => _submit(),
         ),
         const Divider(height: 1, color: Color(0xFFEDEFF2)),
-        FilledButton.icon(
-          onPressed: _submit,
-          icon: const Icon(Icons.add_rounded),
-          label: const Text('Добавить авто'),
-        ),
+        FilledButton.icon(onPressed: _submit, icon: const Icon(Icons.add_rounded), label: const Text('Добавить авто')),
       ],
     );
   }
@@ -95,20 +87,13 @@ class CarCreateFormState extends State<CarCreateFormWidget> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 
     context.read<CarsCubit>().create(
-      CarCreateRequestModel(
-        name: _nameController.text.trim(),
-        odo: int.parse(_odoController.text),
-        avatar: false,
-      ),
+      CarCreateRequestModel(name: _nameController.text.trim(), odo: int.parse(_odoController.text), avatar: false),
     );
   }
 }

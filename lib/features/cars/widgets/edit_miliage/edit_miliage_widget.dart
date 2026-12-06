@@ -6,16 +6,12 @@ import 'package:odo24_mobile/features/cars/bloc/cars_cubit.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_states.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 
-class EditMiliageWidget extends StatefulWidget {
-  final CarModel car;
-
-  const EditMiliageWidget(this.car, {super.key});
-
+class const EditMiliageWidget(final CarModel car, {super.key}) extends StatefulWidget {
   @override
   State<EditMiliageWidget> createState() => _EditMiliageWidgetState();
 }
 
-class _EditMiliageWidgetState extends State<EditMiliageWidget> {
+class _EditMiliageWidgetState() extends State<EditMiliageWidget> {
   static const _quickAddValues = [10, 50, 100, 200, 500, 1000];
 
   final _formKey = GlobalKey<FormState>();
@@ -24,9 +20,7 @@ class _EditMiliageWidgetState extends State<EditMiliageWidget> {
   @override
   void initState() {
     super.initState();
-    _odoController = TextEditingController.fromValue(
-      TextEditingValue(text: widget.car.odo.toString()),
-    );
+    _odoController = TextEditingController.fromValue(TextEditingValue(text: widget.car.odo.toString()));
   }
 
   @override
@@ -60,9 +54,7 @@ class _EditMiliageWidgetState extends State<EditMiliageWidget> {
               prefixIcon: Icon(Icons.speed_rounded),
               suffixText: 'км',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? input) {
               if (input == null || input.isEmpty) {
                 return 'Укажите пробег авто';
@@ -82,12 +74,7 @@ class _EditMiliageWidgetState extends State<EditMiliageWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8,
             children: [
-              Text(
-                'Быстрое добавление',
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: Colors.black54,
-                ),
-              ),
+              Text('Быстрое добавление', style: theme.textTheme.labelLarge?.copyWith(color: Colors.black54)),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -97,9 +84,7 @@ class _EditMiliageWidgetState extends State<EditMiliageWidget> {
                         onPressed: () => _addMiliage(value),
                         backgroundColor: const Color(0xFFF7F8FA),
                         side: BorderSide.none,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(100),
-                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
                         label: Text('+${value.toString()} км'),
                         labelStyle: theme.textTheme.bodyMedium?.copyWith(
                           color: Colors.black87,
@@ -126,11 +111,8 @@ class _EditMiliageWidgetState extends State<EditMiliageWidget> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 

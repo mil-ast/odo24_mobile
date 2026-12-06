@@ -7,9 +7,7 @@ import 'package:odo24_mobile/core/http/middlewares/middleware.dart';
 import 'package:odo24_mobile/core/http/models/error_data_model.dart';
 import 'package:odo24_mobile/data/auth/auth_service.dart';
 
-base class StatusCodeMiddleware extends Middleware {
-  const StatusCodeMiddleware();
-
+base class const StatusCodeMiddleware() extends Middleware {
   @override
   Future<StreamedResponse> execute(BaseRequest request, NextFunction next) async {
     var response = await next(request);

@@ -8,9 +8,7 @@ import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/register/bloc/register_cubit.dart';
 import 'package:odo24_mobile/features/register/register_confirmation_email_screen.dart';
 
-class RegisterScreen extends StatelessWidget {
-  const RegisterScreen({super.key});
-
+class const RegisterScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authService = DependenciesScope.of(context).authService;
@@ -22,14 +20,12 @@ class RegisterScreen extends StatelessWidget {
   }
 }
 
-class RegisterWidget extends StatefulWidget {
-  const RegisterWidget({super.key});
-
+class const RegisterWidget({super.key}) extends StatefulWidget {
   @override
   RegisterScreenState createState() => RegisterScreenState();
 }
 
-final class RegisterScreenState extends State<RegisterWidget> {
+final class RegisterScreenState() extends State<RegisterWidget> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -233,9 +229,7 @@ final class RegisterScreenState extends State<RegisterWidget> {
   }
 }
 
-class _RegisterHeroCard extends StatelessWidget {
-  const _RegisterHeroCard();
-
+class const _RegisterHeroCard() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

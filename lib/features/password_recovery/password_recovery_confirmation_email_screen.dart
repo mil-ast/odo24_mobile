@@ -4,21 +4,17 @@ import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/features/password_recovery/bloc/password_recovery_cubit.dart';
 
-class PasswordRecoveryConfirmationEmailScreen extends StatefulWidget {
-  final String _email;
-  final String _password;
-  const PasswordRecoveryConfirmationEmailScreen({
-    required this._email,
-    required this._password,
-    String? buttonTitle,
-    super.key,
-  });
-
+class const PasswordRecoveryConfirmationEmailScreen({
+  required final String _email,
+  required final String _password,
+  String? buttonTitle,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<PasswordRecoveryConfirmationEmailScreen> createState() => _RegisterConfirmationEmailScreenState();
 }
 
-class _RegisterConfirmationEmailScreenState extends State<PasswordRecoveryConfirmationEmailScreen> {
+class _RegisterConfirmationEmailScreenState() extends State<PasswordRecoveryConfirmationEmailScreen> {
   final _codeConfirmationController = TextEditingController();
   @override
   void dispose() {

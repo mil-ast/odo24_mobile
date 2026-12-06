@@ -1,7 +1,6 @@
 part of 'register_cubit.dart';
 
-sealed class RegisterState {
-  const RegisterState();
+sealed class const RegisterState() {
   factory RegisterState.ready() = RegisterReadyState;
   factory RegisterState.waiting() = RegisterWaitingState;
   factory RegisterState.openEmailConfirmation(String email, String password) = RegisterOpenEmailConfirmationState;
@@ -16,30 +15,14 @@ sealed class RegisterState {
   bool get hasError => this is RegisterErrorState;
 }
 
-class RegisterReadyState extends RegisterState {
-  const RegisterReadyState();
-}
+class const RegisterReadyState() extends RegisterState;
 
-class RegisterWaitingState extends RegisterState {
-  const RegisterWaitingState();
-}
+class const RegisterWaitingState() extends RegisterState;
 
-class RegisterOpenEmailConfirmationState extends RegisterState {
-  final String email;
-  final String password;
-  const RegisterOpenEmailConfirmationState(this.email, this.password);
-}
+class const RegisterOpenEmailConfirmationState(final String email, final String password) extends RegisterState {}
 
-class RegisterSuccessState extends RegisterState {
-  const RegisterSuccessState();
-}
+class const RegisterSuccessState() extends RegisterState;
 
-class RegisterMessageState extends RegisterState {
-  final String message;
-  const RegisterMessageState(this.message);
-}
+class const RegisterMessageState(final String message) extends RegisterState {}
 
-class RegisterErrorState extends RegisterState {
-  final String message;
-  const RegisterErrorState(this.message);
-}
+class const RegisterErrorState(final String message) extends RegisterState {}

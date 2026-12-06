@@ -2,24 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
 
 /// Белая карточка с шапкой и формой — общий вид для диалогов и встроенных форм.
-class FormDialogCard extends StatelessWidget {
-  final GlobalKey<FormState> formKey;
-  final IconData icon;
-  final String title;
-  final String? description;
-  final Color accentColor;
-  final List<Widget> children;
-
-  const FormDialogCard({
-    required this.formKey,
-    required this.icon,
-    required this.title,
-    required this.children,
-    this.description,
-    this.accentColor = ODO24LightThemeColors.active,
-    super.key,
-  });
-
+class const FormDialogCard({
+  required final GlobalKey<FormState> formKey,
+  required final IconData icon,
+  required final String title,
+  required final List<Widget> children,
+  final String? description,
+  final Color accentColor = ODO24LightThemeColors.active,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -28,13 +19,7 @@ class FormDialogCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 12, offset: const Offset(0, 4))],
       ),
       child: Material(
         color: Colors.white,
@@ -78,10 +63,7 @@ class FormDialogCard extends StatelessWidget {
                           if (description != null)
                             Text(
                               description!,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: Colors.black54,
-                                height: 1.35,
-                              ),
+                              style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54, height: 1.35),
                             ),
                         ],
                       ),
@@ -99,22 +81,14 @@ class FormDialogCard extends StatelessWidget {
 }
 
 /// Разделитель и кнопки действий в нижней части формы.
-class FormDialogActions extends StatelessWidget {
-  final String cancelLabel;
-  final String submitLabel;
-  final IconData? submitIcon;
-  final VoidCallback onCancel;
-  final VoidCallback onSubmit;
-
-  const FormDialogActions({
-    required this.submitLabel,
-    required this.onCancel,
-    required this.onSubmit,
-    this.cancelLabel = 'Отмена',
-    this.submitIcon,
-    super.key,
-  });
-
+class const FormDialogActions({
+  required final String submitLabel,
+  required final VoidCallback onCancel,
+  required final VoidCallback onSubmit,
+  final String cancelLabel = 'Отмена',
+  final IconData? submitIcon,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -128,11 +102,7 @@ class FormDialogActions extends StatelessWidget {
           children: [
             TextButton(onPressed: onCancel, child: Text(cancelLabel)),
             if (submitIcon != null)
-              FilledButton.icon(
-                onPressed: onSubmit,
-                icon: Icon(submitIcon),
-                label: Text(submitLabel),
-              )
+              FilledButton.icon(onPressed: onSubmit, icon: Icon(submitIcon), label: Text(submitLabel))
             else
               FilledButton(onPressed: onSubmit, child: Text(submitLabel)),
           ],

@@ -1,18 +1,7 @@
-class AppException implements Exception {
-  final String message;
-  final String? details;
+class const AppException(final String message, {final String? details}) implements Exception {}
 
-  const AppException(this.message, {this.details});
-}
-
-class AppNetworkException implements Exception {
-  final String key;
-  final String message;
-  final String? details;
-  final int? statusCode;
-
-  const AppNetworkException(this.key, this.message, {this.details, this.statusCode});
-
+class const AppNetworkException(final String key, final String message, {final String? details, final int? statusCode})
+    implements Exception {
   @override
   String toString() {
     var result = '[$key] $message';

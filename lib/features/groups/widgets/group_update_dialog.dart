@@ -5,16 +5,12 @@ import 'package:odo24_mobile/features/groups/bloc/groups_cubit.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_update_request_model.dart';
 
-class GroupUpdateWidget extends StatefulWidget {
-  final GroupModel group;
-
-  const GroupUpdateWidget(this.group, {super.key});
-
+class const GroupUpdateWidget(final GroupModel group, {super.key}) extends StatefulWidget {
   @override
   State<GroupUpdateWidget> createState() => _GroupUpdateWidgetState();
 }
 
-class _GroupUpdateWidgetState extends State<GroupUpdateWidget> {
+class _GroupUpdateWidgetState() extends State<GroupUpdateWidget> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
 
@@ -50,10 +46,7 @@ class _GroupUpdateWidgetState extends State<GroupUpdateWidget> {
             keyboardType: TextInputType.text,
             textInputAction: TextInputAction.done,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Название группы',
-              prefixIcon: Icon(Icons.category_outlined),
-            ),
+            decoration: const InputDecoration(labelText: 'Название группы', prefixIcon: Icon(Icons.category_outlined)),
             validator: (String? name) {
               final length = name?.trim().length ?? 0;
               if (length < 3) {
@@ -80,18 +73,12 @@ class _GroupUpdateWidgetState extends State<GroupUpdateWidget> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 
-    final body = GroupUpdateRequestModel(
-      groupID: widget.group.groupID,
-      name: _nameController.text.trim(),
-    );
+    final body = GroupUpdateRequestModel(groupID: widget.group.groupID, name: _nameController.text.trim());
     context.read<GroupsCubit>().update(body);
   }
 }

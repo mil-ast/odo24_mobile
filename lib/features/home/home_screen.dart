@@ -3,9 +3,7 @@ import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
 import 'package:odo24_mobile/features/cars/cars_screen.dart';
 import 'package:odo24_mobile/features/profile/profile_screen.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
+class const HomeScreen({super.key}) extends StatefulWidget {
   static Future<void> open(BuildContext context) =>
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeScreen()));
 
@@ -13,7 +11,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState() extends State<HomeScreen> {
   final ValueNotifier<int> _selectedIndex = ValueNotifier(0);
 
   @override

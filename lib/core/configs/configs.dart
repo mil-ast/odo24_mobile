@@ -1,4 +1,4 @@
-abstract final class AppConfig {
+abstract final class AppConfig() {
   static const _hosts = <String>{
     'https://odo24.ru', // основной
     'https://1427507-cd27842.tw1.ru', // резервный

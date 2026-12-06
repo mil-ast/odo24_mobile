@@ -6,9 +6,7 @@ import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class AboutScreen extends StatelessWidget {
-  const new({super.key});
-
+class const AboutScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
@@ -77,9 +75,7 @@ Future<void> _launchExternal(BuildContext context, Uri uri, String errorMessage,
   }
 }
 
-class _HeroCard extends StatelessWidget {
-  const _HeroCard();
-
+class const _HeroCard() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -114,11 +110,7 @@ class _HeroCard extends StatelessWidget {
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  final String title;
-
-  const _SectionTitle(this.title);
-
+class const _SectionTitle(final String title) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -131,9 +123,7 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _FeaturesCard extends StatelessWidget {
-  const _FeaturesCard();
-
+class const _FeaturesCard() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _AboutCard(
@@ -181,14 +171,12 @@ class _FeaturesCard extends StatelessWidget {
   }
 }
 
-class _FeatureRow extends StatelessWidget {
-  final IconData icon;
-  final Color color;
-  final String title;
-  final String description;
-
-  const _FeatureRow({required this.icon, required this.color, required this.title, required this.description});
-
+class const _FeatureRow({
+  required final IconData icon,
+  required final Color color,
+  required final String title,
+  required final String description,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -222,13 +210,11 @@ class _FeatureRow extends StatelessWidget {
   }
 }
 
-class _ContactsCard extends StatelessWidget {
-  final VoidCallback onOpenSite;
-  final VoidCallback onSendEmail;
-  final VoidCallback onOpenSource;
-
-  const _ContactsCard({required this.onOpenSite, required this.onSendEmail, required this.onOpenSource});
-
+class const _ContactsCard({
+  required final VoidCallback onOpenSite,
+  required final VoidCallback onSendEmail,
+  required final VoidCallback onOpenSource,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _AboutCard(
@@ -255,14 +241,12 @@ class _ContactsCard extends StatelessWidget {
   }
 }
 
-class _ContactTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  const _ContactTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
-
+class const _ContactTile({
+  required final IconData icon,
+  required final String title,
+  required final String subtitle,
+  required final VoidCallback onTap,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -292,20 +276,14 @@ class _ContactTile extends StatelessWidget {
   }
 }
 
-class _ContactDivider extends StatelessWidget {
-  const _ContactDivider();
-
+class const _ContactDivider() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Divider(height: 1, thickness: 1, indent: 66, endIndent: 16, color: Color(0xFFEDEFF2));
   }
 }
 
-class _AboutCard extends StatelessWidget {
-  final Widget child;
-
-  const _AboutCard({required this.child});
-
+class const _AboutCard({required final Widget child}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -324,9 +302,7 @@ class _AboutCard extends StatelessWidget {
   }
 }
 
-class AppVersionWidget extends StatelessWidget {
-  const AppVersionWidget({super.key});
-
+class const AppVersionWidget({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

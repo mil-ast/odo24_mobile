@@ -1,16 +1,9 @@
-class GroupModel implements Comparable<GroupModel> {
-  final int groupID;
-  final String name;
-  final int sort;
-  final GroupExtraDataModel? groupExtraDataModel;
-
-  const GroupModel({
-    required this.groupID,
-    required this.name,
-    required this.sort,
-    this.groupExtraDataModel,
-  });
-
+class const GroupModel({
+  required final int groupID,
+  required final String name,
+  required final int sort,
+  final GroupExtraDataModel? groupExtraDataModel,
+}) implements Comparable<GroupModel> {
   factory GroupModel.fromJson(Map<String, dynamic> json) {
     return switch (json) {
       {'group_id': num id, 'name': String name} => GroupModel(
@@ -32,21 +25,14 @@ class GroupModel implements Comparable<GroupModel> {
   }
 }
 
-class GroupExtraDataModel {
-  final int odo;
-  final int leftOdo;
-
-  const GroupExtraDataModel({required this.odo, required this.leftOdo});
-
+class const GroupExtraDataModel({required final int odo, required final int leftOdo}) {
   factory GroupExtraDataModel.fromJson(Map<String, dynamic> json) {
     return switch (json) {
       {'service_odo': int odo, 'left_odo': int leftOdo} => GroupExtraDataModel(
         odo: odo.toInt(),
         leftOdo: leftOdo.toInt(),
       ),
-      _ => throw FormatException(
-        'Неверный формат JSON для GroupExtraDataModel: $json',
-      ),
+      _ => throw FormatException('Неверный формат JSON для GroupExtraDataModel: $json'),
     };
   }
 }

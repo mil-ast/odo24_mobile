@@ -15,18 +15,12 @@ import 'package:odo24_mobile/features/services/services_dependencies.dart';
 import 'package:odo24_mobile/features/services/widgets/service_create_dialog.dart';
 import 'package:odo24_mobile/features/services/widgets/service_update_dialog.dart';
 
-class ServicesScreenScope extends StatelessWidget {
-  final Widget child;
-  final CarModel selectedCar;
-  final GroupModel selectedGroup;
-
-  const ServicesScreenScope({
-    required this.selectedCar,
-    required this.selectedGroup,
-    required this.child,
-    super.key,
-  });
-
+class const ServicesScreenScope({
+  required final CarModel selectedCar,
+  required final GroupModel selectedGroup,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dependencies = DependenciesScope.of(context);
@@ -42,35 +36,27 @@ class ServicesScreenScope extends StatelessWidget {
   }
 }
 
-class ServicesScreen extends StatefulWidget {
-  const ServicesScreen({super.key});
-
-  static Future<void> open(
-    BuildContext context, {
-    required CarModel selectedCar,
-    required GroupModel selectedGroup,
-  }) => Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => ServicesDependenciesScope(
-        dependencies: ServicesDependencies(
-          selectedCar: selectedCar,
-          selectedGroup: selectedGroup,
+class const ServicesScreen({super.key}) extends StatefulWidget {
+  static Future<void> open(BuildContext context, {required CarModel selectedCar, required GroupModel selectedGroup}) =>
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => ServicesDependenciesScope(
+            dependencies: ServicesDependencies(selectedCar: selectedCar, selectedGroup: selectedGroup),
+            child: ServicesScreenScope(
+              selectedCar: selectedCar,
+              selectedGroup: selectedGroup,
+              child: const ServicesScreen(),
+            ),
+          ),
         ),
-        child: ServicesScreenScope(
-          selectedCar: selectedCar,
-          selectedGroup: selectedGroup,
-          child: const ServicesScreen(),
-        ),
-      ),
-    ),
-  );
+      );
 
   @override
   State<ServicesScreen> createState() => _ServicesScreenState();
 }
 
-class _ServicesScreenState extends State<ServicesScreen> {
+class _ServicesScreenState() extends State<ServicesScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -101,35 +87,22 @@ class _ServicesScreenState extends State<ServicesScreen> {
             listener: (context, state) async {
               switch (state) {
                 case ServicesCreateSuccessState():
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Запись успешно добавлена!')),
-                  );
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(const SnackBar(content: Text('Запись успешно добавлена!')));
                 case ServicesUpdateSuccessState():
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Изменения успешно сохранены!'),
-                    ),
-                  );
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(const SnackBar(content: Text('Изменения успешно сохранены!')));
                 case ServicesUpdateDeleteState():
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Запись успешно удалена!')),
-                  );
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Запись успешно удалена!')));
                 case ServicesFailureState():
-                  showErrorDialog(
-                    context,
-                    title: 'Ошибка',
-                    message: state.message,
-                  );
+                  showErrorDialog(context, title: 'Ошибка', message: state.message);
                 case ServicesActionShowCreateDialogState():
                   await showFullScreenDialog(
                     context,
                     title: 'Новая запись',
                     body: BlocProvider.value(
                       value: context.read<ServicesCubit>(),
-                      child: ServiceCreateWidget(
-                        selectedCar: selectedCar,
-                        selectedGroup: selectedGroup,
-                      ),
+                      child: ServiceCreateWidget(selectedCar: selectedCar, selectedGroup: selectedGroup),
                     ),
                   );
                   if (context.mounted) {
@@ -141,10 +114,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                     title: 'Изменить запись',
                     body: BlocProvider.value(
                       value: context.read<ServicesCubit>(),
-                      child: ServiceUpdateDialog(
-                        service: state.service,
-                        selectedGroup: selectedGroup,
-                      ),
+                      child: ServiceUpdateDialog(service: state.service, selectedGroup: selectedGroup),
                     ),
                   );
                 case ServicesActionShowDeleteConfirmationDialogState():
@@ -166,10 +136,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
                         'Вы действительно проехали ${state.milleage}км?',
                   ).then((isOk) {
                     if ((isOk ?? false) && context.mounted) {
-                      context.read<ServicesCubit>().create(
-                        state.body,
-                        confirmed: true,
-                      );
+                      context.read<ServicesCubit>().create(state.body, confirmed: true);
                     }
                   });
                 default:
@@ -177,12 +144,8 @@ class _ServicesScreenState extends State<ServicesScreen> {
             },
             buildWhen: (previous, current) => current.needBuild,
             builder: (context, state) => switch (state) {
-              ServicesLoadingState() => const Center(
-                child: CircularProgressIndicator(),
-              ),
-              ServicesShowListState() => _ListServicesWidget(
-                services: state.services,
-              ),
+              ServicesLoadingState() => const Center(child: CircularProgressIndicator()),
+              ServicesShowListState() => _ListServicesWidget(services: state.services),
               _ => const SizedBox.shrink(),
             },
           ),
@@ -192,11 +155,7 @@ class _ServicesScreenState extends State<ServicesScreen> {
   }
 }
 
-class _ListServicesWidget extends StatelessWidget {
-  final List<ServiceModel> services;
-
-  const _ListServicesWidget({required this.services});
-
+class const _ListServicesWidget({required final List<ServiceModel> services}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -208,9 +167,7 @@ class _ListServicesWidget extends StatelessWidget {
         itemCount: services.length,
         itemBuilder: (context, index) => ServiceItemWidget(services[index]),
         separatorBuilder: (BuildContext context, int index) =>
-            ServiceItemSeparatorWidget(
-              serviceDistance: services[index].leftDistance,
-            ),
+            ServiceItemSeparatorWidget(serviceDistance: services[index].leftDistance),
       );
     }
 
@@ -233,30 +190,20 @@ class _ListServicesWidget extends StatelessWidget {
                     color: Colors.black.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(18),
                   ),
-                  child: const Icon(
-                    Icons.build_circle_outlined,
-                    size: 32,
-                    color: Colors.black38,
-                  ),
+                  child: const Icon(Icons.build_circle_outlined, size: 32, color: Colors.black38),
                 ),
                 Text(
                   'Записей пока нет',
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 Text(
                   'Добавьте первую запись об обслуживании — она появится в этой группе.',
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: Colors.black54,
-                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.black54),
                 ),
                 FilledButton.icon(
-                  onPressed: context
-                      .read<ServicesCubit>()
-                      .openFormCreateService,
+                  onPressed: context.read<ServicesCubit>().openFormCreateService,
                   icon: const Icon(Icons.add_rounded),
                   label: const Text('Добавить запись'),
                 ),

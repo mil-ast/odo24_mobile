@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
 
-class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final bool automaticallyImplyLeading;
-  final String title;
-  final String? subTitle;
-  final List<Widget>? actions;
-
-  const CustomAppBar({
-    super.key,
-    required this.automaticallyImplyLeading,
-    required this.title,
-    this.subTitle,
-    this.actions,
-  });
-
+class const CustomAppBar({
+  super.key,
+  required final bool automaticallyImplyLeading,
+  required final String title,
+  final String? subTitle,
+  final List<Widget>? actions,
+}) extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(

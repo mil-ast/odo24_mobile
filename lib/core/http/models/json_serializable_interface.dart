@@ -1,3 +1,3 @@
-abstract interface class JsonSerializable {
+abstract interface class JsonSerializable() {
   Map<String, Object?> toJson();
 }

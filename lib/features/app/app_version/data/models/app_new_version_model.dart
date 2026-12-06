@@ -1,9 +1,4 @@
-class AppNewVersionModel {
-  final String versionName;
-  final int versionCode;
-
-  const new({required this.versionName, required this.versionCode});
-
+class const AppNewVersionModel({required final String versionName, required final int versionCode}) {
   factory AppNewVersionModel.fromJson(Map<String, Object?> json) {
     if (json case {'version_code': int versionCode, 'version_name': String versionName}) {
       return AppNewVersionModel(versionCode: versionCode, versionName: versionName);
@@ -13,18 +8,11 @@ class AppNewVersionModel {
   }
 }
 
-class AppVersionInfoModel {
-  final String currentVersionName;
-  final int currentVersionCode;
-  final String? storageVersionName;
-  final int? storageVersionCode;
-
-  const new({
-    required this.currentVersionName,
-    required this.currentVersionCode,
-    this.storageVersionName,
-    this.storageVersionCode,
-  });
-
+class const AppVersionInfoModel({
+  required final String currentVersionName,
+  required final int currentVersionCode,
+  final String? storageVersionName,
+  final int? storageVersionCode,
+}) {
   bool get hasNewVersion => storageVersionCode != null && storageVersionCode! > currentVersionCode;
 }

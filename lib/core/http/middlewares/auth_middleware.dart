@@ -4,11 +4,8 @@ import 'package:odo24_mobile/core/http/middlewares/middleware.dart';
 import 'package:odo24_mobile/data/auth/auth_service.dart';
 import 'package:odo24_mobile/data/models/auth_token.dart';
 
-base class AuthMiddleware extends Middleware {
+base class AuthMiddleware({required final AuthService _authService}) extends Middleware {
   static Future<AuthData?>? _refreshFuture;
-
-  final AuthService _authService;
-  AuthMiddleware({required this._authService});
 
   @override
   Future<StreamedResponse> execute(BaseRequest request, NextFunction next) async {

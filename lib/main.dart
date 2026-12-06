@@ -20,9 +20,7 @@ import 'package:odo24_mobile/features/services/data/services_provider.dart';
 import 'package:odo24_mobile/features/services/data/services_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class InitializationScreen extends StatelessWidget {
-  const InitializationScreen({super.key});
-
+class const InitializationScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(

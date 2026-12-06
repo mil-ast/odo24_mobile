@@ -1,23 +1,14 @@
 import 'dart:math';
 
-class CarModel implements Comparable<CarModel> {
+class CarModel({
+  required final int carID,
+  required final String name,
+  required final int odo,
+  required final bool avatar,
+  required final int servicesTotal,
+  required final List<CarExtraDataModel> carExtraDataModel,
+}) implements Comparable<CarModel> {
   static const _maxExtDataLength = 5;
-
-  final int carID;
-  final String name;
-  final int odo;
-  final bool avatar;
-  final int servicesTotal;
-  final List<CarExtraDataModel> carExtraDataModel;
-
-  const CarModel({
-    required this.carID,
-    required this.name,
-    required this.odo,
-    required this.avatar,
-    required this.servicesTotal,
-    required this.carExtraDataModel,
-  });
 
   CarModel copyWith({required int newOdo}) => CarModel(
     carID: carID,
@@ -51,13 +42,8 @@ class CarModel implements Comparable<CarModel> {
   int compareTo(CarModel other) => carID - other.carID;
 }
 
-class CarExtraDataModel implements Comparable<CarExtraDataModel> {
-  final int odo;
-  final int leftOdo;
-  final String groupName;
-
-  const CarExtraDataModel({required this.odo, required this.leftOdo, required this.groupName});
-
+class const CarExtraDataModel({required final int odo, required final int leftOdo, required final String groupName})
+    implements Comparable<CarExtraDataModel> {
   factory CarExtraDataModel.fromJson(Map<String, dynamic> json) => CarExtraDataModel(
     odo: json['service_odo'] as int,
     leftOdo: json['left_odo'] as int,

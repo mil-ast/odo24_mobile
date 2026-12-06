@@ -7,21 +7,16 @@ import 'package:odo24_mobile/features/services/bloc/services_cubit.dart';
 import 'package:odo24_mobile/features/services/data/models/service_model.dart';
 import 'package:odo24_mobile/features/services/data/models/service_update_request_model.dart';
 
-class ServiceUpdateDialog extends StatefulWidget {
-  final ServiceModel service;
-  final GroupModel selectedGroup;
-
-  const ServiceUpdateDialog({
-    required this.service,
-    required this.selectedGroup,
-    super.key,
-  });
-
+class const ServiceUpdateDialog({
+  required final ServiceModel service,
+  required final GroupModel selectedGroup,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<ServiceUpdateDialog> createState() => _ServiceUpdateDialogState();
 }
 
-class _ServiceUpdateDialogState extends State<ServiceUpdateDialog> {
+class _ServiceUpdateDialogState() extends State<ServiceUpdateDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _odoController;
   late final TextEditingController _nextDistanceController;
@@ -32,23 +27,15 @@ class _ServiceUpdateDialogState extends State<ServiceUpdateDialog> {
   @override
   void initState() {
     super.initState();
-    _odoController = TextEditingController.fromValue(
-      TextEditingValue(text: widget.service.odo.toString()),
-    );
+    _odoController = TextEditingController.fromValue(TextEditingValue(text: widget.service.odo.toString()));
     _nextDistanceController = TextEditingController.fromValue(
       TextEditingValue(text: '${widget.service.nextDistance ?? ''}'),
     );
     _dtController = TextEditingController.fromValue(
-      TextEditingValue(
-        text: widget.service.dt.toIso8601String().substring(0, 10),
-      ),
+      TextEditingValue(text: widget.service.dt.toIso8601String().substring(0, 10)),
     );
-    _descriptionController = TextEditingController.fromValue(
-      TextEditingValue(text: widget.service.description ?? ''),
-    );
-    _priceController = TextEditingController.fromValue(
-      TextEditingValue(text: '${widget.service.price ?? ''}'),
-    );
+    _descriptionController = TextEditingController.fromValue(TextEditingValue(text: widget.service.description ?? ''));
+    _priceController = TextEditingController.fromValue(TextEditingValue(text: '${widget.service.price ?? ''}'));
   }
 
   @override
@@ -84,9 +71,7 @@ class _ServiceUpdateDialogState extends State<ServiceUpdateDialog> {
               prefixIcon: Icon(Icons.speed_rounded),
               suffixText: 'км',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? value) => null,
           ),
           TextFormField(
@@ -98,9 +83,7 @@ class _ServiceUpdateDialogState extends State<ServiceUpdateDialog> {
               prefixIcon: Icon(Icons.update_rounded),
               suffixText: 'км',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? value) => null,
           ),
           TextFormField(
@@ -150,9 +133,7 @@ class _ServiceUpdateDialogState extends State<ServiceUpdateDialog> {
               prefixIcon: Icon(Icons.payments_outlined),
               suffixText: '₽',
             ),
-            inputFormatters: <TextInputFormatter>[
-              FilteringTextInputFormatter.digitsOnly,
-            ],
+            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly],
             validator: (String? value) => null,
             onFieldSubmitted: (_) => _submit(),
           ),
@@ -171,32 +152,18 @@ class _ServiceUpdateDialogState extends State<ServiceUpdateDialog> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 
     final body = ServiceUpdateRequestModel(
-      odo: _odoController.text.isNotEmpty
-          ? int.tryParse(_odoController.text)
-          : null,
-      nextDistance: _nextDistanceController.text.isNotEmpty
-          ? int.tryParse(_nextDistanceController.text)
-          : null,
+      odo: _odoController.text.isNotEmpty ? int.tryParse(_odoController.text) : null,
+      nextDistance: _nextDistanceController.text.isNotEmpty ? int.tryParse(_nextDistanceController.text) : null,
       dt: _dtController.text,
-      description: _descriptionController.text.isNotEmpty
-          ? _descriptionController.text
-          : null,
-      price: _priceController.text.isNotEmpty
-          ? int.tryParse(_priceController.text)
-          : null,
+      description: _descriptionController.text.isNotEmpty ? _descriptionController.text : null,
+      price: _priceController.text.isNotEmpty ? int.tryParse(_priceController.text) : null,
     );
-    context.read<ServicesCubit>().update(
-      serviceID: widget.service.serviceID,
-      body: body,
-    );
+    context.read<ServicesCubit>().update(serviceID: widget.service.serviceID, body: body);
   }
 }

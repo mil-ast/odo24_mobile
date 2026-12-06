@@ -5,7 +5,7 @@ import 'package:odo24_mobile/features/cars/data/models/car_create_request_model.
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.dart';
 
-abstract interface class ICarsRepository {
+abstract interface class ICarsRepository() {
   Future<List<CarModel>> getMyCars();
   Future<CarModel> create(CarCreateRequestModel body);
   Future<void> update(CarUpdateRequestModel body);
@@ -14,11 +14,7 @@ abstract interface class ICarsRepository {
   Future<Uint8List> getPDF(int carID);
 }
 
-class CarsRepository implements ICarsRepository {
-  final ICarsDataProvider _carsDataProvider;
-
-  CarsRepository({required this._carsDataProvider});
-
+class CarsRepository({required final ICarsDataProvider _carsDataProvider}) implements ICarsRepository {
   @override
   Future<List<CarModel>> getMyCars() {
     return _carsDataProvider.getMyCars();

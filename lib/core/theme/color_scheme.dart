@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-abstract class ODO24Colors {
+abstract class ODO24Colors() {
   static const actions = Color.fromARGB(255, 255, 237, 164);
   static const success = Color(0xFF88d8a7);
   static const warning = Color.fromARGB(255, 243, 165, 49);
@@ -8,7 +8,7 @@ abstract class ODO24Colors {
   static const inverseTextColor = Color(0xff020006);
 }
 
-abstract class ODO24LightThemeColors {
+abstract class ODO24LightThemeColors() {
   static const primary = Color(0xff1f2228);
   static const secondary = Color(0xff272d34);
   static const tertiary = Color(0xffe2e2e2);

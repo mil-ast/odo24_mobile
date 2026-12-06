@@ -4,14 +4,12 @@ import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/features/groups/bloc/groups_cubit.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_create_request_model.dart';
 
-class GroupCreateWidget extends StatefulWidget {
-  const GroupCreateWidget({super.key});
-
+class const GroupCreateWidget({super.key}) extends StatefulWidget {
   @override
   State<GroupCreateWidget> createState() => _GroupCreateWidgetState();
 }
 
-class _GroupCreateWidgetState extends State<GroupCreateWidget> {
+class _GroupCreateWidgetState() extends State<GroupCreateWidget> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _nameController = TextEditingController();
 
@@ -33,8 +31,7 @@ class _GroupCreateWidgetState extends State<GroupCreateWidget> {
         formKey: _formKey,
         icon: Icons.category_rounded,
         title: 'Новая группа',
-        description:
-            'Раздел для однотипных работ: масло, шины, тормоза и другое.',
+        description: 'Раздел для однотипных работ: масло, шины, тормоза и другое.',
         children: [
           TextFormField(
             controller: _nameController,
@@ -73,11 +70,8 @@ class _GroupCreateWidgetState extends State<GroupCreateWidget> {
     FocusScope.of(context).unfocus();
 
     if (!_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Проверьте правильность заполнения формы'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Проверьте правильность заполнения формы')));
       return;
     }
 

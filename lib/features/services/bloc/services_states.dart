@@ -1,8 +1,6 @@
 part of './services_cubit.dart';
 
-sealed class ServicesState {
-  const ServicesState();
-
+sealed class const ServicesState() {
   bool get needBuild => switch (this) {
     ServicesLoadingState() => true,
     ServicesFailureState() => false,
@@ -17,49 +15,26 @@ sealed class ServicesState {
   };
 }
 
-class ServicesLoadingState extends ServicesState {
-  const ServicesLoadingState();
-}
+class const ServicesLoadingState() extends ServicesState;
 
-class ServicesFailureState extends ServicesState {
+class ServicesFailureState(Object err) extends ServicesState {
   final String message;
-  ServicesFailureState(Object err) : message = err.toString();
+  this : message = err.toString();
 }
 
-class ServicesShowListState extends ServicesState {
-  final List<ServiceModel> services;
-  //final NextODOInformation? inform;
-  const ServicesShowListState({required this.services});
-}
+class const ServicesShowListState({required final List<ServiceModel> services}) extends ServicesState {}
 
-class ServicesActionShowUpdateDialogState extends ServicesState {
-  final ServiceModel service;
-  const ServicesActionShowUpdateDialogState(this.service);
-}
+class const ServicesActionShowUpdateDialogState(final ServiceModel service) extends ServicesState {}
 
-class ServicesActionShowDeleteConfirmationDialogState extends ServicesState {
-  final ServiceModel service;
-  const ServicesActionShowDeleteConfirmationDialogState(this.service);
-}
+class const ServicesActionShowDeleteConfirmationDialogState(final ServiceModel service) extends ServicesState {}
 
-class ServicesActionShowCreateDialogState extends ServicesState {
-  const ServicesActionShowCreateDialogState();
-}
+class const ServicesActionShowCreateDialogState() extends ServicesState;
 
-class ServicesCreateSuccessState extends ServicesState {
-  const ServicesCreateSuccessState();
-}
+class const ServicesCreateSuccessState() extends ServicesState;
 
-class ServicesUpdateSuccessState extends ServicesState {
-  const ServicesUpdateSuccessState();
-}
+class const ServicesUpdateSuccessState() extends ServicesState;
 
-class ServicesUpdateDeleteState extends ServicesState {
-  const ServicesUpdateDeleteState();
-}
+class const ServicesUpdateDeleteState() extends ServicesState;
 
-class ServiceCarODOConfirmState extends ServicesState {
-  ServiceCreateRequestModel body;
-  int milleage;
-  ServiceCarODOConfirmState({required this.body, required this.milleage});
-}
+class ServiceCarODOConfirmState({required var ServiceCreateRequestModel body, required var int milleage})
+    extends ServicesState {}

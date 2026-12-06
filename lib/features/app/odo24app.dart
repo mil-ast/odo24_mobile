@@ -10,10 +10,8 @@ import 'package:odo24_mobile/features/auth_guard.dart';
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/home/home_screen.dart';
 
-class Odo24App extends StatelessWidget {
+class const Odo24App({super.key}) extends StatelessWidget {
   static final navigatorKey = GlobalKey<NavigatorState>();
-
-  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

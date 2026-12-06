@@ -4,21 +4,17 @@ import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/features/register/bloc/register_cubit.dart';
 
-class RegisterConfirmationEmailScreen extends StatefulWidget {
-  final String _email;
-  final String _password;
-  const RegisterConfirmationEmailScreen({
-    required this._email,
-    required this._password,
-    String? buttonTitle,
-    super.key,
-  });
-
+class const RegisterConfirmationEmailScreen({
+  required final String _email,
+  required final String _password,
+  String? buttonTitle,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<RegisterConfirmationEmailScreen> createState() => _RegisterConfirmationEmailScreenState();
 }
 
-class _RegisterConfirmationEmailScreenState extends State<RegisterConfirmationEmailScreen> {
+class _RegisterConfirmationEmailScreenState() extends State<RegisterConfirmationEmailScreen> {
   final _codeConfirmationController = TextEditingController();
   @override
   void dispose() {

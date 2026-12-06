@@ -1,28 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_bar/app_bar.dart';
 
-class AppScaffold extends StatelessWidget {
-  final bool automaticallyImplyLeading;
-  final String? title;
-  final String? subTitle;
-  final Widget body;
-  final List<Widget>? appBarActions;
-  final Widget? floatingActionButton;
-  final List<Widget>? persistentFooterButtons;
-  final EdgeInsetsGeometry padding;
-
-  const AppScaffold({
-    super.key,
-    this.automaticallyImplyLeading = true,
-    this.title,
-    this.subTitle,
-    required this.body,
-    this.appBarActions,
-    this.floatingActionButton,
-    this.persistentFooterButtons,
-    this.padding = const EdgeInsets.all(10),
-  });
-
+class const AppScaffold({
+  super.key,
+  final bool automaticallyImplyLeading = true,
+  final String? title,
+  final String? subTitle,
+  required final Widget body,
+  final List<Widget>? appBarActions,
+  final Widget? floatingActionButton,
+  final List<Widget>? persistentFooterButtons,
+  final EdgeInsetsGeometry padding = const EdgeInsets.all(10),
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

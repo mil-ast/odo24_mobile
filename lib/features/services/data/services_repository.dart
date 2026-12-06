@@ -3,18 +3,14 @@ import 'package:odo24_mobile/features/services/data/models/service_model.dart';
 import 'package:odo24_mobile/features/services/data/models/service_update_request_model.dart';
 import 'package:odo24_mobile/features/services/data/services_provider.dart';
 
-abstract interface class IServicesRepository {
+abstract interface class IServicesRepository() {
   Future<List<ServiceModel>> getByCarAndGroup(int carID, int groupID);
   Future<ServiceModel> create(int carID, int groupID, ServiceCreateRequestModel service);
   Future<void> update(int serviceID, ServiceUpdateRequestModel service);
   Future<void> delete(ServiceModel service);
 }
 
-class ServicesRepository implements IServicesRepository {
-  final IServicesDataProvider _servicesDataProvider;
-
-  ServicesRepository({required this._servicesDataProvider});
-
+class ServicesRepository({required final IServicesDataProvider _servicesDataProvider}) implements IServicesRepository {
   @override
   Future<List<ServiceModel>> getByCarAndGroup(int carID, int groupID) {
     return _servicesDataProvider.getByCarAndGroup(carID, groupID);

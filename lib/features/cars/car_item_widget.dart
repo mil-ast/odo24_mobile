@@ -7,12 +7,8 @@ import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_cubit.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 
-class CarItemWidget extends StatelessWidget {
+class const CarItemWidget({required final CarModel car, super.key}) extends StatelessWidget {
   static const _sectionColor = Color(0xFFF7F8FA);
-
-  final CarModel car;
-
-  const CarItemWidget({required this.car, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -104,11 +100,7 @@ class CarItemWidget extends StatelessWidget {
   }
 }
 
-class _CarAvatar extends StatelessWidget {
-  final Color? statusColor;
-
-  const _CarAvatar({this.statusColor});
-
+class const _CarAvatar({final Color? statusColor}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -147,11 +139,7 @@ class _CarAvatar extends StatelessWidget {
   }
 }
 
-class _UpcomingServices extends StatelessWidget {
-  final CarModel car;
-
-  const _UpcomingServices({required this.car});
-
+class const _UpcomingServices({required final CarModel car}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -213,13 +201,13 @@ class _UpcomingServices extends StatelessWidget {
   }
 }
 
-enum _CarAction { pdf, edit, delete }
+enum _CarAction() {
+  pdf,
+  edit,
+  delete,
+}
 
-class _CarActionsMenu extends StatelessWidget {
-  final CarModel car;
-
-  const _CarActionsMenu({required this.car});
-
+class const _CarActionsMenu({required final CarModel car}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<_CarAction>(

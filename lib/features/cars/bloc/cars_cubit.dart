@@ -6,15 +6,13 @@ import 'package:odo24_mobile/features/cars/data/models/car_create_request_model.
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.dart';
 
-class CarsCubit extends Cubit<CarsState> {
-  final ICarsRepository _carsRepository;
-  final MethodChannel _methodChannel;
-
+class CarsCubit({required final ICarsRepository _carsRepository, required final MethodChannel _methodChannel})
+    extends Cubit<CarsState> {
   /// Последнее состояние со списком авто: нужно, чтобы корректно вернуться
   /// к нему после закрытия диалога без изменений.
   CarsState _lastLoadedState = CarsState.ready();
 
-  CarsCubit({required this._carsRepository, required this._methodChannel}) : super(CarsState.ready());
+  this : super(CarsState.ready());
 
   @override
   void emit(CarsState state) {

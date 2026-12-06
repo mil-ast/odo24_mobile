@@ -3,7 +3,7 @@ import 'package:odo24_mobile/features/groups/data/models/group_create_request_mo
 import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_update_request_model.dart';
 
-abstract interface class IGroupsRepository {
+abstract interface class IGroupsRepository() {
   Future<List<GroupModel>> getAll({required int carId});
   Future<void> updateSortGroups(List<int> sortedGroupIDs);
   Future<void> update(GroupUpdateRequestModel group);
@@ -11,11 +11,7 @@ abstract interface class IGroupsRepository {
   Future<void> delete(int groupID);
 }
 
-class GroupsRepository implements IGroupsRepository {
-  final GroupsDataProvider _groupsDataProvider;
-
-  GroupsRepository({required this._groupsDataProvider});
-
+class GroupsRepository({required final GroupsDataProvider _groupsDataProvider}) implements IGroupsRepository {
   @override
   Future<List<GroupModel>> getAll({required int carId}) {
     return _groupsDataProvider.getAll(carId: carId);

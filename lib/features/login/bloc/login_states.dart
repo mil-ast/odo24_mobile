@@ -1,5 +1,4 @@
-sealed class LoginState {
-  const LoginState();
+sealed class const LoginState() {
   factory LoginState.ready() = LoginReadyState;
   factory LoginState.idle() = LoginWaitingState;
   factory LoginState.success(String email) = LoginSuccessState;
@@ -11,28 +10,14 @@ sealed class LoginState {
   bool get isReady => this is LoginReadyState;
 }
 
-class LoginReadyState extends LoginState {
-  const LoginReadyState();
-}
+class const LoginReadyState() extends LoginState;
 
-class LoginWaitingState extends LoginState {
-  const LoginWaitingState();
-}
+class const LoginWaitingState() extends LoginState;
 
-class LoginSuccessState extends LoginState {
-  final String email;
-  const LoginSuccessState(this.email);
-}
+class const LoginSuccessState(final String email) extends LoginState {}
 
-class LoginErrorState extends LoginState {
-  final String message;
-  const LoginErrorState(this.message);
-}
+class const LoginErrorState(final String message) extends LoginState {}
 
-class LoginGoToRegisterState extends LoginState {
-  const LoginGoToRegisterState();
-}
+class const LoginGoToRegisterState() extends LoginState;
 
-class LoginGoToPasswordRecoveryState extends LoginState {
-  const LoginGoToPasswordRecoveryState();
-}
+class const LoginGoToPasswordRecoveryState() extends LoginState;

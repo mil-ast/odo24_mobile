@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:odo24_mobile/data/auth/auth_data_provider.dart';
 import 'package:odo24_mobile/data/models/auth_token.dart';
 
-abstract interface class IAuthRepository {
+abstract interface class IAuthRepository() {
   AuthData? getAuthData();
   Future<void> updateAuthData(AuthData newAuthData);
   Future<void> removeTokens();
@@ -16,11 +16,7 @@ abstract interface class IAuthRepository {
   Future<void> changePassword(String currentPassword, String newPassword);
 }
 
-class AuthRepository implements IAuthRepository {
-  final IAuthDataProvider _authDataProvider;
-
-  AuthRepository({required this._authDataProvider});
-
+class AuthRepository({required final IAuthDataProvider _authDataProvider}) implements IAuthRepository {
   @override
   AuthData? getAuthData() {
     final accessTokenRaw = _authDataProvider.getAccessToken();

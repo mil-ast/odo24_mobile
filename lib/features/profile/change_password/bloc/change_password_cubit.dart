@@ -1,18 +1,17 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:odo24_mobile/data/auth/auth_service.dart';
 
-enum ChangePasswordState { ready, successful, error }
-
-class ChangePasswordEvent {
-  final String oldPassword;
-  final String newPassword;
-  const ChangePasswordEvent({required this.newPassword, required this.oldPassword});
+enum ChangePasswordState() {
+  ready,
+  successful,
+  error,
 }
 
-class ChangePasswordCubit extends Bloc<ChangePasswordEvent, ChangePasswordState> {
-  final AuthService _authService;
+class const ChangePasswordEvent({required final String newPassword, required final String oldPassword}) {}
 
-  ChangePasswordCubit({required this._authService}) : super(ChangePasswordState.ready) {
+class ChangePasswordCubit({required final AuthService _authService})
+    extends Bloc<ChangePasswordEvent, ChangePasswordState> {
+  this : super(ChangePasswordState.ready) {
     on<ChangePasswordEvent>(_onChangePassword);
   }
 

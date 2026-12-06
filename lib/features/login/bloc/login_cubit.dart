@@ -5,9 +5,8 @@ import 'package:odo24_mobile/core/app_exception.dart';
 import 'package:odo24_mobile/data/auth/auth_service.dart';
 import 'package:odo24_mobile/features/login/bloc/login_states.dart';
 
-class LoginCubit extends Cubit<LoginState> {
-  final AuthService _authService;
-  LoginCubit({required this._authService}) : super(LoginState.ready());
+class LoginCubit({required final AuthService _authService}) extends Cubit<LoginState> {
+  this : super(LoginState.ready());
 
   void signInWithEmailAndPassword(String email, String password) async {
     try {

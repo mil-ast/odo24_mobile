@@ -6,9 +6,7 @@ import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/profile/about/about_screen.dart';
 import 'package:odo24_mobile/features/profile/change_password/change_password_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-
+class const ProfileScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dependencies = DependenciesScope.of(context);

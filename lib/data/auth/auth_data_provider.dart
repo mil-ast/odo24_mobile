@@ -7,7 +7,7 @@ import 'package:odo24_mobile/data/models/auth_result_model.dart';
 import 'package:odo24_mobile/data/models/auth_token.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-abstract interface class IAuthDataProvider {
+abstract interface class IAuthDataProvider() {
   String? getAccessToken();
   Future<void> setAccessToken(String token);
   String? getRefreshToken();
@@ -22,13 +22,9 @@ abstract interface class IAuthDataProvider {
   Future<void> changePassword(String currentPassword, String newPassword);
 }
 
-class AuthDataProvider implements IAuthDataProvider {
+class AuthDataProvider({required final SharedPreferences _sharedPreferences}) implements IAuthDataProvider {
   static const _keyAccessToken = 'auth_bearer_token';
   static const _keyRefreshToken = 'auth_refresh_token';
-  final SharedPreferences _sharedPreferences;
-
-  AuthDataProvider({required this._sharedPreferences});
-
   late final AppHttpClient _httpClientWithoutAuth;
   late final AppHttpClient _httpClient;
 

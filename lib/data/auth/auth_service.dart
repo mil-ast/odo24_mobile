@@ -3,16 +3,13 @@ import 'dart:async';
 import 'package:odo24_mobile/data/auth/auth_repository.dart';
 import 'package:odo24_mobile/data/models/auth_token.dart';
 
-class AuthService {
-  static late final AuthService instance; //= AuthService._internal();
-  AuthService._internal(this._authRepository);
+class AuthService._internal(final IAuthRepository _authRepository) {
+  static late final AuthService instance;
 
   factory AuthService(IAuthRepository authRepository) {
     instance = AuthService._internal(authRepository);
     return instance;
   }
-
-  final IAuthRepository _authRepository;
 
   final _authState = StreamController<bool>.broadcast();
 

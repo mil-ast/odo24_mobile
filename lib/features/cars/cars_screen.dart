@@ -16,33 +16,26 @@ import 'package:odo24_mobile/features/cars/widgets/edit_miliage/edit_miliage_wid
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/groups/groups_screen.dart';
 
-class CarsScreenScope extends StatelessWidget {
-  final Widget child;
-  const CarsScreenScope({required this.child, super.key});
-
+class const CarsScreenScope({required final Widget child, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dependencies = DependenciesScope.of(context);
     return BlocProvider(
-      create: (context) => CarsCubit(
-        carsRepository: dependencies.carsRepository,
-        methodChannel: dependencies.methodChannel,
-      ),
+      create: (context) =>
+          CarsCubit(carsRepository: dependencies.carsRepository, methodChannel: dependencies.methodChannel),
       child: child,
     );
   }
 }
 
-class CarsScreen extends StatefulWidget {
-  const CarsScreen({super.key});
-
+class const CarsScreen({super.key}) extends StatefulWidget {
   static Widget create() => const CarsScreenScope(child: CarsScreen());
 
   @override
   State<CarsScreen> createState() => _CarsScreenState();
 }
 
-class _CarsScreenState extends State<CarsScreen> {
+class _CarsScreenState() extends State<CarsScreen> {
   @override
   void initState() {
     super.initState();
@@ -66,11 +59,7 @@ class _CarsScreenState extends State<CarsScreen> {
           listener: (BuildContext context, CarsState state) async {
             switch (state) {
               case CarsErrorState():
-                showErrorDialog(
-                  context,
-                  title: 'Ошибка',
-                  message: state.message,
-                );
+                showErrorDialog(context, title: 'Ошибка', message: state.message);
               case CarActionSelectState():
                 await GroupsScreen.open(context, selectedCar: state.car);
                 if (context.mounted) {
@@ -80,10 +69,7 @@ class _CarsScreenState extends State<CarsScreen> {
                 await showFullScreenDialog(
                   context,
                   title: 'Добавить новый авто',
-                  body: BlocProvider.value(
-                    value: context.read<CarsCubit>(),
-                    child: const CarCreateDialog(),
-                  ),
+                  body: BlocProvider.value(value: context.read<CarsCubit>(), child: const CarCreateDialog()),
                 );
                 if (context.mounted) {
                   context.read<CarsCubit>().closeAction();
@@ -101,33 +87,25 @@ class _CarsScreenState extends State<CarsScreen> {
                 showFullScreenDialog(
                   context,
                   title: 'Изменить пробег',
-                  body: BlocProvider.value(
-                    value: context.read<CarsCubit>(),
-                    child: EditMiliageWidget(state.car),
-                  ),
+                  body: BlocProvider.value(value: context.read<CarsCubit>(), child: EditMiliageWidget(state.car)),
                 );
               case CarActionShowDeleteDialogState():
                 final isOk = await showConfirmationDialog(
                   context,
                   title: 'Удаление авто',
-                  message:
-                      'Вы действительно хотите удалить авто "${state.car.name}" и все записи из неё?',
+                  message: 'Вы действительно хотите удалить авто "${state.car.name}" и все записи из неё?',
                 );
                 if ((isOk ?? false) && context.mounted) {
                   context.read<CarsCubit>().delete(state.car);
                 }
               case CarCreateSuccessState():
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Новый авто успешно добавлен!')),
-                );
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(const SnackBar(content: Text('Новый авто успешно добавлен!')));
               case CarUpdateSuccessState():
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Изменения успешно сохранены!')),
-                );
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(const SnackBar(content: Text('Изменения успешно сохранены!')));
               case CarDeleteSuccessState():
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Авто успешно удалён')),
-                );
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Авто успешно удалён')));
               default:
             }
           },
@@ -136,19 +114,14 @@ class _CarsScreenState extends State<CarsScreen> {
             child: BlocBuilder<CarsCubit, CarsState>(
               buildWhen: (previous, current) => current.needBuild,
               builder: (context, state) => switch (state) {
-                CarsWaitingState() => const Center(
-                  child: CircularProgressIndicator(),
+                CarsWaitingState() => const Center(child: CircularProgressIndicator()),
+                CarsLoadedState() when state.cars.isNotEmpty => ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  separatorBuilder: (context, i) => const SizedBox(height: 10),
+                  itemCount: state.cars.length,
+                  itemBuilder: (context, i) => CarItemWidget(car: state.cars[i]),
                 ),
-                CarsLoadedState() when state.cars.isNotEmpty =>
-                  ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    separatorBuilder: (context, i) =>
-                        const SizedBox(height: 10),
-                    itemCount: state.cars.length,
-                    itemBuilder: (context, i) =>
-                        CarItemWidget(car: state.cars[i]),
-                  ),
                 CarsErrorState() => SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.all(12),
@@ -168,9 +141,7 @@ class _CarsScreenState extends State<CarsScreen> {
   }
 }
 
-class CarsFailureWidget extends StatelessWidget {
-  const CarsFailureWidget({super.key});
-
+class const CarsFailureWidget({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(

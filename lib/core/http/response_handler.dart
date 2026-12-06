@@ -4,16 +4,14 @@ import 'dart:io';
 import 'package:http/http.dart';
 import 'package:odo24_mobile/core/app_exception.dart';
 
-enum ContentType { json, string }
-
-final class ResponseData {
-  final ContentType contentType;
-  final Object? body;
-
-  const ResponseData({required this.contentType, required this.body});
+enum ContentType() {
+  json,
+  string,
 }
 
-class ResponseHandler {
+final class const ResponseData({required final ContentType contentType, required final Object? body}) {}
+
+class ResponseHandler() {
   static Future<Map<String, Object?>?> parseJSON(Future<Response> api) async {
     final result = await _parse(api);
     if (result == null) {
@@ -49,11 +47,7 @@ class ResponseHandler {
     } on AppNetworkException {
       rethrow;
     } catch (e) {
-      throw AppNetworkException(
-        'NetworkError',
-        e.toString(),
-        details: e.runtimeType.toString(),
-      );
+      throw AppNetworkException('NetworkError', e.toString(), details: e.runtimeType.toString());
     }
 
     try {

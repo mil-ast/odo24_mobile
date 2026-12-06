@@ -1,8 +1,6 @@
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
 
-sealed class CarsState {
-  const CarsState();
-
+sealed class const CarsState() {
   factory CarsState.ready() = CarsReadyState;
   factory CarsState.idle() = CarsWaitingState;
   factory CarsState.failure(Object err) = CarsErrorState;
@@ -32,56 +30,29 @@ sealed class CarsState {
   };
 }
 
-class CarsReadyState extends CarsState {
-  const CarsReadyState();
-}
+class const CarsReadyState() extends CarsState;
 
-class CarsWaitingState extends CarsState {
-  const CarsWaitingState();
-}
+class const CarsWaitingState() extends CarsState;
 
-class CarsErrorState extends CarsState {
+class CarsErrorState(Object err) extends CarsState {
   final String message;
-  CarsErrorState(Object err) : message = err.toString();
+  this : message = err.toString();
 }
 
-class CarsLoadedState extends CarsState {
-  final List<CarModel> cars;
-  CarsLoadedState(this.cars);
-}
+class CarsLoadedState(final List<CarModel> cars) extends CarsState {}
 
-class CarActionSelectState extends CarsState {
-  final CarModel car;
-  const CarActionSelectState(this.car);
-}
+class const CarActionSelectState(final CarModel car) extends CarsState {}
 
-class CarActionShowCreateDialogState extends CarsState {
-  const CarActionShowCreateDialogState();
-}
+class const CarActionShowCreateDialogState() extends CarsState;
 
-class CarActionShowUpdateDialogState extends CarsState {
-  final CarModel car;
-  const CarActionShowUpdateDialogState(this.car);
-}
+class const CarActionShowUpdateDialogState(final CarModel car) extends CarsState {}
 
-class CarActionShowUpdateMiliageDialogState extends CarsState {
-  final CarModel car;
-  const CarActionShowUpdateMiliageDialogState(this.car);
-}
+class const CarActionShowUpdateMiliageDialogState(final CarModel car) extends CarsState {}
 
-class CarActionShowDeleteDialogState extends CarsState {
-  final CarModel car;
-  const CarActionShowDeleteDialogState(this.car);
-}
+class const CarActionShowDeleteDialogState(final CarModel car) extends CarsState {}
 
-class CarCreateSuccessState extends CarsState {
-  const CarCreateSuccessState();
-}
+class const CarCreateSuccessState() extends CarsState;
 
-class CarUpdateSuccessState extends CarsState {
-  const CarUpdateSuccessState();
-}
+class const CarUpdateSuccessState() extends CarsState;
 
-class CarDeleteSuccessState extends CarsState {
-  const CarDeleteSuccessState();
-}
+class const CarDeleteSuccessState() extends CarsState;

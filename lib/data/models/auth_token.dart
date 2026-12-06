@@ -1,21 +1,13 @@
 import 'dart:convert' show utf8, base64, json;
 import 'dart:typed_data';
 
-final class AuthData {
-  final String accessToken;
-  final String refreshToken;
-  final int userID;
-  final DateTime accessTokenExpires;
-  final DateTime refreshTokenExpires;
-
-  const AuthData({
-    required this.userID,
-    required this.accessToken,
-    required this.refreshToken,
-    required this.accessTokenExpires,
-    required this.refreshTokenExpires,
-  });
-
+final class const AuthData({
+  required final int userID,
+  required final String accessToken,
+  required final String refreshToken,
+  required final DateTime accessTokenExpires,
+  required final DateTime refreshTokenExpires,
+}) {
   factory AuthData.fromStrings(String accessToken, String refreshToken) {
     // access token
     var split = accessToken.split('.');

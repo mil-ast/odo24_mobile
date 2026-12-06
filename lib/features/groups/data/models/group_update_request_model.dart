@@ -1,11 +1,6 @@
 import 'package:odo24_mobile/core/http/models/json_serializable_interface.dart';
 
-class GroupUpdateRequestModel implements JsonSerializable {
-  final int groupID;
-  final String name;
-
-  GroupUpdateRequestModel({required this.groupID, required this.name});
-
+class GroupUpdateRequestModel({required final int groupID, required final String name}) implements JsonSerializable {
   @override
   Map<String, Object?> toJson() => {'name': name};
 }

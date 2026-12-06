@@ -7,14 +7,12 @@ import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/password_recovery/bloc/password_recovery_cubit.dart';
 import 'package:odo24_mobile/features/password_recovery/password_recovery_confirmation_email_screen.dart';
 
-class PasswordRecoveryScreen extends StatefulWidget {
-  const PasswordRecoveryScreen({super.key});
-
+class const PasswordRecoveryScreen({super.key}) extends StatefulWidget {
   @override
   State<PasswordRecoveryScreen> createState() => _PasswordRecoveryScreenState();
 }
 
-class _PasswordRecoveryScreenState extends State<PasswordRecoveryScreen> {
+class _PasswordRecoveryScreenState() extends State<PasswordRecoveryScreen> {
   final _formEmailKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -212,9 +210,7 @@ class _PasswordRecoveryScreenState extends State<PasswordRecoveryScreen> {
   }
 }
 
-class _RecoveryHeroCard extends StatelessWidget {
-  const _RecoveryHeroCard();
-
+class const _RecoveryHeroCard() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
