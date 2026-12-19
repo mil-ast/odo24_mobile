@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
+import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/password_recovery/bloc/password_recovery_cubit.dart';
 import 'package:odo24_mobile/features/password_recovery/password_recovery_confirmation_email_screen.dart';
@@ -62,36 +63,26 @@ class _PasswordRecoveryScreenState() extends State<PasswordRecoveryScreen> {
       child: AppScaffold(
         title: 'Восстановление пароля',
         automaticallyImplyLeading: true,
-        body: Material(
-          color: ODO24LightThemeColors.surfaceMuted,
-          borderRadius: BorderRadius.circular(20),
-          clipBehavior: Clip.antiAlias,
-          child: BlocBuilder<PasswordRecoveryCubit, PasswordRecoveryState>(
-            builder: (context, state) {
-              return LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: constraints.maxHeight - 40),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 16,
-                      children: [
-                        const _RecoveryHeroCard(),
-                        _buildRecoveryForm(context, state),
-                        Center(
-                          child: TextButton(
-                            onPressed: state.isWaiting ? null : () => Navigator.of(context).pop(),
-                            child: const Text('Вспомнили пароль? Войти'),
-                          ),
-                        ),
-                      ],
+        body: BlocBuilder<PasswordRecoveryCubit, PasswordRecoveryState>(
+          builder: (context, state) {
+            return AppScrollBody(
+              fillViewport: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 16,
+                children: [
+                  const _RecoveryHeroCard(),
+                  _buildRecoveryForm(context, state),
+                  Center(
+                    child: TextButton(
+                      onPressed: state.isWaiting ? null : () => Navigator.of(context).pop(),
+                      child: const Text('Вспомнили пароль? Войти'),
                     ),
                   ),
-                ),
-              );
-            },
-          ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

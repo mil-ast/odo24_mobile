@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
+import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/profile/change_password/bloc/change_password_cubit.dart';
 
@@ -39,7 +40,7 @@ class _ChangePasswordState() extends State<_ChangePasswordWidget> {
   Widget build(BuildContext context) {
     return AppScaffold(
       title: 'Изменить пароль',
-      body: SingleChildScrollView(
+      body: AppScrollBody(
         child: AppCard(
           child: BlocListener<ChangePasswordCubit, ChangePasswordState>(
             listener: (context, state) {

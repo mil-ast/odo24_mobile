@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
+import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/login/bloc/login_cubit.dart';
@@ -83,38 +84,28 @@ class LoginScreenState() extends State<LoginWidget> {
       },
       child: AppScaffold(
         //title: 'Сервисная книжка автомобиля',
-        body: Material(
-          color: ODO24LightThemeColors.surfaceMuted,
-          borderRadius: BorderRadius.circular(20),
-          clipBehavior: Clip.antiAlias,
-          child: BlocBuilder<LoginCubit, LoginState>(
-            builder: (context, state) {
-              return LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: constraints.maxHeight - 40),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: 16,
-                      children: [
-                        const _LoginHeroCard(),
-                        _buildLoginForm(context, state),
-                        Center(
-                          child: TextButton.icon(
-                            onPressed: () => _openAbout(context),
-                            icon: const Icon(Icons.info_outline_rounded, size: 18),
-                            label: const Text('О приложении'),
-                            style: TextButton.styleFrom(foregroundColor: Colors.black45),
-                          ),
-                        ),
-                      ],
+        body: BlocBuilder<LoginCubit, LoginState>(
+          builder: (context, state) {
+            return AppScrollBody(
+              fillViewport: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 16,
+                children: [
+                  const _LoginHeroCard(),
+                  _buildLoginForm(context, state),
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: () => _openAbout(context),
+                      icon: const Icon(Icons.info_outline_rounded, size: 18),
+                      label: const Text('О приложении'),
+                      style: TextButton.styleFrom(foregroundColor: Colors.black45),
                     ),
                   ),
-                ),
-              );
-            },
-          ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
