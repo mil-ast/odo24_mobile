@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:odo24_mobile/features/app/app_version/data/models/app_new_version_model.dart';
+import 'package:odo24_mobile/app/app_version/data/models/app_new_version_model.dart';
 
 class const AppVersionDependenciesScope({
   required super.child,

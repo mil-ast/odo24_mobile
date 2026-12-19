@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:odo24_mobile/data/auth/auth_data_provider.dart';
-import 'package:odo24_mobile/data/models/auth_token.dart';
+import 'package:odo24_mobile/features/auth/data/auth_data_provider.dart';
+import 'package:odo24_mobile/features/auth/data/models/auth_token.dart';
 
 abstract interface class IAuthRepository() {
   AuthData? getAuthData();

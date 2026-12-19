@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:odo24_mobile/app/app_version/app_version_scope.dart';
 import 'package:odo24_mobile/core/configs/configs.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
-import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class const AboutScreen({super.key}) extends StatelessWidget {

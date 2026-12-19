@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
-import 'package:odo24_mobile/features/register/bloc/register_cubit.dart';
-import 'package:odo24_mobile/features/register/register_confirmation_email_screen.dart';
+import 'package:odo24_mobile/features/auth/register/bloc/register_cubit.dart';
+import 'package:odo24_mobile/features/auth/register/register_confirmation_email_screen.dart';
 
 class const RegisterScreen({super.key}) extends StatelessWidget {
   @override

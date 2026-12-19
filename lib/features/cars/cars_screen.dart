@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/confirmation_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/error_dialog.dart';
@@ -8,12 +9,11 @@ import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_cubit.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_states.dart';
-import 'package:odo24_mobile/features/cars/car_item_widget.dart';
+import 'package:odo24_mobile/features/cars/widgets/car_item_widget.dart';
 import 'package:odo24_mobile/features/cars/widgets/create/car_create_dialog.dart';
 import 'package:odo24_mobile/features/cars/widgets/create/car_create_form_widget.dart';
 import 'package:odo24_mobile/features/cars/widgets/edit/car_edit_form_dialog.dart';
 import 'package:odo24_mobile/features/cars/widgets/edit_miliage/edit_miliage_widget.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/groups/groups_screen.dart';
 
 class const CarsScreenScope({required final Widget child, super.key}) extends StatelessWidget {

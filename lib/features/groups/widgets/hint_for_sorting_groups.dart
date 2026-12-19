@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
 
 class const HintForSortingGroups({super.key}) extends StatefulWidget {
   static const _hintForSortingVisibleSPKey = 'hintForSortingVisibleSPKey';

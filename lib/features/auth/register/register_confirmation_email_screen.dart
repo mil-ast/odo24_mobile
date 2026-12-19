@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
-import 'package:odo24_mobile/features/register/bloc/register_cubit.dart';
+import 'package:odo24_mobile/features/auth/register/bloc/register_cubit.dart';
 
 class const RegisterConfirmationEmailScreen({
   required final String _email,

@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:odo24_mobile/features/app/app_version/data/app_version_repository.dart';
+import 'package:odo24_mobile/app/app_version/data/app_version_repository.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 part 'app_version_states.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart';
 import 'package:odo24_mobile/core/http/middlewares/middleware.dart';
-import 'package:odo24_mobile/data/auth/auth_service.dart';
-import 'package:odo24_mobile/data/models/auth_token.dart';
+import 'package:odo24_mobile/features/auth/data/auth_service.dart';
+import 'package:odo24_mobile/features/auth/data/models/auth_token.dart';
 
 base class AuthMiddleware({required final AuthService _authService}) extends Middleware {
   static Future<AuthData?>? _refreshFuture;

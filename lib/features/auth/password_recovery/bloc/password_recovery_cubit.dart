@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:odo24_mobile/core/app_exception.dart';
 import 'package:odo24_mobile/core/configs/configs.dart';
-import 'package:odo24_mobile/data/auth/auth_service.dart';
+import 'package:odo24_mobile/features/auth/data/auth_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 part 'password_recovery_states.dart';
@@ -35,7 +35,7 @@ class PasswordRecoveryCubit({
       onError(e, st);
       switch (e.statusCode) {
         case HttpStatus.tooManyRequests:
-          emit(PasswordRecoveryState.codeSentSuccessfully(email: email, password: password));
+          emit(const PasswordRecoveryState.failure('Слишком много попыток, попробуйте позже'));
         default:
           emit(PasswordRecoveryState.failure(e.toString()));
       }

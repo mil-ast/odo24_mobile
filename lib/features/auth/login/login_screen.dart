@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
-import 'package:odo24_mobile/features/login/bloc/login_cubit.dart';
-import 'package:odo24_mobile/features/login/bloc/login_states.dart';
-import 'package:odo24_mobile/features/password_recovery/bloc/password_recovery_cubit.dart';
-import 'package:odo24_mobile/features/password_recovery/password_recovery_screen.dart';
+import 'package:odo24_mobile/features/auth/login/bloc/login_cubit.dart';
+import 'package:odo24_mobile/features/auth/login/bloc/login_states.dart';
+import 'package:odo24_mobile/features/auth/password_recovery/bloc/password_recovery_cubit.dart';
+import 'package:odo24_mobile/features/auth/password_recovery/password_recovery_screen.dart';
+import 'package:odo24_mobile/features/auth/register/register_screen.dart';
 import 'package:odo24_mobile/features/profile/about/about_screen.dart';
-import 'package:odo24_mobile/features/register/register_screen.dart';
 
 class const LoginScreen({super.key}) extends StatelessWidget {
   @override

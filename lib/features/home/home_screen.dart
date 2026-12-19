@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
+import 'package:odo24_mobile/app/app_version/app_version_scope.dart';
 import 'package:odo24_mobile/features/cars/cars_screen.dart';
 import 'package:odo24_mobile/features/profile/profile_screen.dart';
 

@@ -5,8 +5,8 @@ import 'package:odo24_mobile/core/shared_widgets/dialogs/form_dialog_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
-import 'package:odo24_mobile/features/password_recovery/bloc/password_recovery_cubit.dart';
-import 'package:odo24_mobile/features/password_recovery/password_recovery_confirmation_email_screen.dart';
+import 'package:odo24_mobile/features/auth/password_recovery/bloc/password_recovery_cubit.dart';
+import 'package:odo24_mobile/features/auth/password_recovery/password_recovery_confirmation_email_screen.dart';
 
 class const PasswordRecoveryScreen({super.key}) extends StatefulWidget {
   @override

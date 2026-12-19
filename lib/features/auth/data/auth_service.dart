@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:odo24_mobile/data/auth/auth_repository.dart';
-import 'package:odo24_mobile/data/models/auth_token.dart';
+import 'package:odo24_mobile/features/auth/data/auth_repository.dart';
+import 'package:odo24_mobile/features/auth/data/models/auth_token.dart';
 
 class AuthService._internal(final IAuthRepository _authRepository) {
   static late final AuthService instance;

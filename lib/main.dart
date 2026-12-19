@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
+import 'package:odo24_mobile/app/odo24app.dart';
 import 'package:odo24_mobile/core/http/http_api.dart';
-import 'package:odo24_mobile/core/http/middlewares/auth_middleware.dart';
 import 'package:odo24_mobile/core/http/middlewares/json_middleware.dart';
 import 'package:odo24_mobile/core/http/middlewares/status_code_middleware.dart';
-import 'package:odo24_mobile/data/auth/auth_data_provider.dart';
-import 'package:odo24_mobile/data/auth/auth_repository.dart';
-import 'package:odo24_mobile/data/auth/auth_service.dart';
-import 'package:odo24_mobile/features/app/odo24app.dart';
+import 'package:odo24_mobile/features/auth/data/auth_data_provider.dart';
+import 'package:odo24_mobile/features/auth/data/auth_middleware.dart';
+import 'package:odo24_mobile/features/auth/data/auth_repository.dart';
+import 'package:odo24_mobile/features/auth/data/auth_service.dart';
 import 'package:odo24_mobile/features/cars/data/cars_data_provider.dart';
 import 'package:odo24_mobile/features/cars/data/cars_repository.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/groups/data/groups_data_provider.dart';
 import 'package:odo24_mobile/features/groups/data/groups_repository.dart';
 import 'package:odo24_mobile/features/services/data/services_provider.dart';
@@ -42,15 +42,16 @@ void main() async {
       final authDataProvider = AuthDataProvider(sharedPreferences: sp);
       final authRepository = AuthRepository(authDataProvider: authDataProvider);
 
+      final authService = AuthService(authRepository);
       final client = HttpAPI.newHttpClient();
       final httpClient = AppHttpClient(client, [
         const JsonContentTypeMiddleware(),
-        AuthMiddleware(authService: AuthService(authRepository)),
-        const StatusCodeMiddleware(),
+        AuthMiddleware(authService: authService),
+        StatusCodeMiddleware(onUnauthorized: authService.logout),
       ]);
       final httpClientWithoutAuth = AppHttpClient(client, [
         const JsonContentTypeMiddleware(),
-        const StatusCodeMiddleware(),
+        StatusCodeMiddleware(onUnauthorized: authService.logout),
       ]);
 
       authDataProvider.setHttpClients(httpClient: httpClient, httpClientWithoutAuth: httpClientWithoutAuth);
@@ -59,7 +60,7 @@ void main() async {
         httpClient: httpClient,
         sharedPreferences: sp,
         methodChannel: const MethodChannel('odo24/channel'),
-        authService: AuthService.instance,
+        authService: authService,
         carsRepository: CarsRepository(carsDataProvider: CarsDataProvider(httpClient: httpClient)),
         groupsRepository: GroupsRepository(groupsDataProvider: GroupsDataProvider(httpClient: httpClient)),
         servicesRepository: ServicesRepository(servicesDataProvider: ServicesDataProvider(httpClient: httpClient)),

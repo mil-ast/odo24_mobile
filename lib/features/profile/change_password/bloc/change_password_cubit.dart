@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:odo24_mobile/data/auth/auth_service.dart';
+import 'package:odo24_mobile/features/auth/data/auth_service.dart';
 
 enum ChangePasswordState() {
   ready,

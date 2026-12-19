@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:http/http.dart';
 import 'package:odo24_mobile/core/http/http_api.dart';
 import 'package:odo24_mobile/core/http/response_handler.dart';
-import 'package:odo24_mobile/data/models/auth_result_model.dart';
-import 'package:odo24_mobile/data/models/auth_token.dart';
+import 'package:odo24_mobile/features/auth/data/models/auth_result_model.dart';
+import 'package:odo24_mobile/features/auth/data/models/auth_token.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract interface class IAuthDataProvider() {

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/confirmation_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/error_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/fullscreen_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
 import 'package:odo24_mobile/features/services/bloc/services_cubit.dart';
 import 'package:odo24_mobile/features/services/data/models/service_model.dart';
-import 'package:odo24_mobile/features/services/service_item_widget.dart';
 import 'package:odo24_mobile/features/services/services_dependencies.dart';
 import 'package:odo24_mobile/features/services/widgets/service_create_dialog.dart';
+import 'package:odo24_mobile/features/services/widgets/service_item_widget.dart';
 import 'package:odo24_mobile/features/services/widgets/service_update_dialog.dart';
 
 class const ServicesScreenScope({
