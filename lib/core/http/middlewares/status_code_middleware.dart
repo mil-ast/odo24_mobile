@@ -5,15 +5,14 @@ import 'package:http/http.dart';
 import 'package:odo24_mobile/core/app_exception.dart';
 import 'package:odo24_mobile/core/http/middlewares/middleware.dart';
 import 'package:odo24_mobile/core/http/models/error_data_model.dart';
-import 'package:odo24_mobile/data/auth/auth_service.dart';
 
-base class const StatusCodeMiddleware() extends Middleware {
+base class const StatusCodeMiddleware({final void Function()? onUnauthorized}) extends Middleware {
   @override
   Future<StreamedResponse> execute(BaseRequest request, NextFunction next) async {
     var response = await next(request);
 
     if (response.statusCode == HttpStatus.unauthorized) {
-      AuthService.instance.logout();
+      onUnauthorized?.call();
       return response;
     }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_bar/app_bar.dart';
+import 'package:odo24_mobile/core/theme/color_scheme.dart';
 
 class const AppScaffold({
   super.key,
@@ -32,7 +33,12 @@ class const AppScaffold({
           borderRadius: title != null
               ? const BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))
               : BorderRadius.zero,
-          child: body,
+          child: Material(
+            color: ODO24LightThemeColors.surfaceMuted,
+            borderRadius: const BorderRadius.all(Radius.circular(20)),
+            clipBehavior: Clip.antiAlias,
+            child: body,
+          ),
         ),
       ),
     );

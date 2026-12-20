@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/confirmation_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/error_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/dialogs/fullscreen_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
-import 'package:odo24_mobile/core/theme/color_scheme.dart';
+import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
 import 'package:odo24_mobile/features/groups/bloc/groups_cubit.dart';
 import 'package:odo24_mobile/features/groups/data/models/group_model.dart';
-import 'package:odo24_mobile/features/groups/group_item_widget.dart';
 import 'package:odo24_mobile/features/groups/groups_dependencies.dart';
 import 'package:odo24_mobile/features/groups/widgets/first_group_create_widget.dart';
 import 'package:odo24_mobile/features/groups/widgets/group_create_widget.dart';
+import 'package:odo24_mobile/features/groups/widgets/group_item_widget.dart';
 import 'package:odo24_mobile/features/groups/widgets/group_update_dialog.dart';
 import 'package:odo24_mobile/features/groups/widgets/hint_for_sorting_groups.dart';
 import 'package:odo24_mobile/features/services/services_screen.dart';
@@ -123,12 +123,7 @@ class _ListGroupsWidgetState() extends State<ListGroupsWidget> {
         onPressed: context.read<GroupsCubit>().openFormCreateGroup,
         child: const Icon(Icons.add),
       ),
-      body: Material(
-        color: ODO24LightThemeColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: _ReorderableListGroups(groups: widget.groups, carOdo: widget.selectedCar.odo),
-      ),
+      body: _ReorderableListGroups(groups: widget.groups, carOdo: widget.selectedCar.odo),
     );
   }
 }
@@ -183,15 +178,10 @@ class const CreateFirstGroupWidget({required final CarModel selectedCar, super.k
     return AppScaffold(
       title: selectedCar.name,
       subTitle: 'Группы',
-      body: Material(
-        color: ODO24LightThemeColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(20),
-        clipBehavior: Clip.antiAlias,
-        child: const SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.all(12),
-          child: FirstGroupCreateWidget(),
-        ),
+      body: const AppScrollBody(
+        physics: AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.all(12),
+        child: FirstGroupCreateWidget(),
       ),
     );
   }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:odo24_mobile/app/app_version/app_version_scope.dart';
+import 'package:odo24_mobile/app/dependencies_scope.dart';
 import 'package:odo24_mobile/core/shared_widgets/app_card/app_card.dart';
 import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scaffold.dart';
-import 'package:odo24_mobile/features/app/app_version/app_version_scope.dart';
-import 'package:odo24_mobile/features/dependencies_scope.dart';
+import 'package:odo24_mobile/core/shared_widgets/scaffold/app_scroll_body.dart';
 import 'package:odo24_mobile/features/profile/about/about_screen.dart';
 import 'package:odo24_mobile/features/profile/change_password/change_password_screen.dart';
 
@@ -15,10 +16,10 @@ class const ProfileScreen({super.key}) extends StatelessWidget {
 
     return AppScaffold(
       title: 'Профиль',
-      body: SingleChildScrollView(
+      body: AppScrollBody(
         child: AppCard(
-          child: ListView(
-            shrinkWrap: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ListTile(
                 tileColor: Colors.white,

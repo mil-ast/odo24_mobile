@@ -56,3 +56,6 @@ app.*.map.json
 **.jks
 **/key.properties
 **/.cxx
+
+# Локальные заметки, не для репозитория
+/FEATURE_IDEAS.md
