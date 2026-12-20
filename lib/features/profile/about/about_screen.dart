@@ -25,6 +25,7 @@ class const AboutScreen({super.key}) extends StatelessWidget {
               onOpenSite: () => _openSite(context),
               onSendEmail: () => _sendEmail(context),
               onOpenSource: () => _openGitlab(context),
+              onDonate: () => _openDonate(context),
             ),
             const AppVersionWidget(),
           ],
@@ -50,6 +51,11 @@ class const AboutScreen({super.key}) extends StatelessWidget {
 
   Future<void> _openSite(BuildContext context) async {
     final url = Uri.parse(AppConfig.siteURL);
+    await _launchExternal(context, url, 'Не удалось открыть ссылку', external: true);
+  }
+
+  Future<void> _openDonate(BuildContext context) async {
+    final url = Uri.parse(AppConfig.donateURL);
     await _launchExternal(context, url, 'Не удалось открыть ссылку', external: true);
   }
 }
@@ -209,6 +215,7 @@ class const _ContactsCard({
   required final VoidCallback onOpenSite,
   required final VoidCallback onSendEmail,
   required final VoidCallback onOpenSource,
+  required final VoidCallback onDonate,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -230,6 +237,14 @@ class const _ContactsCard({
             subtitle: AppConfig.gitlabURL.replaceFirst(RegExp(r'^https?://'), ''),
             onTap: onOpenSource,
           ),
+          const _ContactDivider(),
+          _ContactTile(
+            icon: Icons.favorite_rounded,
+            iconColor: const Color(0xFFE53935),
+            title: 'Помочь проекту',
+            subtitle: 'Добровольный перевод на развитие ODO24',
+            onTap: onDonate,
+          ),
         ],
       ),
     );
@@ -241,10 +256,12 @@ class const _ContactTile({
   required final String title,
   required final String subtitle,
   required final VoidCallback onTap,
+  final Color? iconColor,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final color = iconColor ?? Colors.black45;
 
     return ListTile(
       contentPadding: const EdgeInsets.fromLTRB(16, 6, 12, 6),
@@ -253,8 +270,11 @@ class const _ContactTile({
         width: 38,
         height: 38,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
-        child: Icon(icon, size: 20, color: Colors.black45),
+        decoration: BoxDecoration(
+          color: iconColor?.withValues(alpha: 0.12) ?? Colors.black.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, size: 20, color: color),
       ),
       title: Text(
         title,

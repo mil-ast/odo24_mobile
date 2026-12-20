@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:odo24_mobile/core/extensions/number_format_extension.dart';
 import 'package:odo24_mobile/core/next_odo_information_level_enum.dart';
+import 'package:odo24_mobile/core/shared_widgets/dialogs/confirmation_dialog.dart';
 import 'package:odo24_mobile/core/shared_widgets/meta_chip.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_cubit.dart';
@@ -59,9 +60,16 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
                                 icon: Icons.edit_rounded,
                                 label: '${car.odo.format()} км',
                                 tooltip: 'Изменить пробег',
+                                large: true,
                                 onTap: () => context.read<CarsCubit>().openFormEditODO(car),
                               ),
-                              MetaChip(icon: Icons.menu_book_outlined, label: 'Записей: ${car.servicesTotal}'),
+                              MetaChip(
+                                icon: Icons.menu_book_outlined,
+                                label: 'Записей: ${car.servicesTotal}',
+                                tooltip: 'Скачать сервисную книжку',
+                                large: true,
+                                onTap: () => _confirmDownloadPdf(context, car),
+                              ),
                             ],
                           ),
                         ],
@@ -81,6 +89,19 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
         ),
       ),
     );
+  }
+
+  Future<void> _confirmDownloadPdf(BuildContext context, CarModel car) async {
+    final isOk = await showConfirmationDialog(
+      context,
+      title: 'Скачать PDF',
+      message: 'Будет скачана сервисная книжка автомобиля «${car.name}» в формате PDF.',
+      btnOkText: 'Скачать',
+      btnNoText: 'Отмена',
+    );
+    if ((isOk ?? false) && context.mounted) {
+      await context.read<CarsCubit>().downloadPDF(car);
+    }
   }
 
   Color? _mostUrgentStatusColor() {

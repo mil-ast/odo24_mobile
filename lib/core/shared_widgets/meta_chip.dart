@@ -8,6 +8,7 @@ class const MetaChip({
   final Color? color,
   final VoidCallback? onTap,
   final String? tooltip,
+  final bool large = false,
   super.key,
 }) extends StatelessWidget {
   static const _neutralBackground = Color(0xFFF2F3F5);
@@ -41,17 +42,18 @@ class const MetaChip({
   }
 
   Widget _buildContent(BuildContext context, Color foreground, bool tinted) {
+    final textStyle = large ? Theme.of(context).textTheme.labelLarge : Theme.of(context).textTheme.labelMedium;
+
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      padding: EdgeInsets.symmetric(horizontal: large ? 11 : 9, vertical: large ? 7 : 5),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 4,
+        spacing: large ? 6 : 4,
         children: [
-          Icon(icon, size: 15, color: tinted ? foreground : Colors.black45),
+          Icon(icon, size: large ? 18 : 15, color: tinted ? foreground : Colors.black45),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelMedium
-                ?.copyWith(color: tinted ? foreground : Colors.black87, fontWeight: FontWeight.w600),
+            style: textStyle?.copyWith(color: tinted ? foreground : Colors.black87, fontWeight: FontWeight.w600),
           ),
         ],
       ),
