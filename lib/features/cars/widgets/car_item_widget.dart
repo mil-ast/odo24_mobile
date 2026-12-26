@@ -7,8 +7,10 @@ import 'package:odo24_mobile/core/shared_widgets/meta_chip.dart';
 import 'package:odo24_mobile/core/theme/color_scheme.dart';
 import 'package:odo24_mobile/features/cars/bloc/cars_cubit.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
+import 'package:odo24_mobile/features/cars/widgets/car_public_dialog.dart';
 
-class const CarItemWidget({required final CarModel car, super.key}) extends StatelessWidget {
+class const CarItemWidget({required final CarModel car, super.key})
+    extends StatelessWidget {
   static const _sectionColor = Color(0xFFF7F8FA);
 
   @override
@@ -20,7 +22,13 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 12, offset: const Offset(0, 4))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Material(
         color: Colors.white,
@@ -28,7 +36,9 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => context.read<CarsCubit>().onSelectCar(car),
-          overlayColor: WidgetStatePropertyAll(Colors.black.withValues(alpha: 0.03)),
+          overlayColor: WidgetStatePropertyAll(
+            Colors.black.withValues(alpha: 0.03),
+          ),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 4, 14),
             child: Column(
@@ -36,7 +46,7 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
               children: [
                 Row(
                   children: [
-                    _CarAvatar(statusColor: statusColor),
+                    _CarAvatar(car: car, statusColor: statusColor),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -61,7 +71,9 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
                                 label: '${car.odo.format()} км',
                                 tooltip: 'Изменить пробег',
                                 large: true,
-                                onTap: () => context.read<CarsCubit>().openFormEditODO(car),
+                                onTap: () => context
+                                    .read<CarsCubit>()
+                                    .openFormEditODO(car),
                               ),
                               MetaChip(
                                 icon: Icons.menu_book_outlined,
@@ -95,7 +107,8 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
     final isOk = await showConfirmationDialog(
       context,
       title: 'Скачать PDF',
-      message: 'Будет скачана сервисная книжка автомобиля «${car.name}» в формате PDF.',
+      message:
+          'Будет скачана сервисная книжка автомобиля «${car.name}» в формате PDF.',
       btnOkText: 'Скачать',
       btnNoText: 'Отмена',
     );
@@ -109,7 +122,9 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
       return null;
     }
 
-    final colors = car.carExtraDataModel.map((e) => nextODOColor(carOdo: car.odo, odo: e.odo, leftOdo: e.leftOdo));
+    final colors = car.carExtraDataModel.map(
+      (e) => nextODOColor(carOdo: car.odo, odo: e.odo, leftOdo: e.leftOdo),
+    );
 
     if (colors.contains(ODO24Colors.alarm)) {
       return ODO24Colors.alarm;
@@ -121,46 +136,81 @@ class const CarItemWidget({required final CarModel car, super.key}) extends Stat
   }
 }
 
-class const _CarAvatar({final Color? statusColor}) extends StatelessWidget {
+class const _CarAvatar({required final CarModel car, final Color? statusColor})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 48,
-      height: 48,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
+    return Tooltip(
+      message: 'Публикация',
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => showCarPublicDialog(context, car),
+          borderRadius: BorderRadius.circular(14),
+          child: SizedBox(
             width: 48,
             height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: const Icon(Icons.directions_car_filled_rounded, size: 26, color: Colors.black38),
-          ),
-          if (statusColor != null)
-            Positioned(
-              right: -1,
-              bottom: -1,
-              child: Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(
-                  color: statusColor,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(
+                    Icons.directions_car_filled_rounded,
+                    size: 26,
+                    color: Colors.black38,
+                  ),
                 ),
-              ),
+                if (car.publicEnabled)
+                  Positioned(
+                    right: -4,
+                    top: -4,
+                    child: Container(
+                      width: 22,
+                      height: 22,
+                      alignment: Alignment.center,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.public_rounded,
+                        size: 18,
+                        color: Color(0xFF2E9B57),
+                      ),
+                    ),
+                  ),
+                if (statusColor != null)
+                  Positioned(
+                    right: -1,
+                    bottom: -1,
+                    child: Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: statusColor,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.white, width: 2),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
   }
 }
 
-class const _UpcomingServices({required final CarModel car}) extends StatelessWidget {
+class const _UpcomingServices({required final CarModel car})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -172,16 +222,26 @@ class const _UpcomingServices({required final CarModel car}) extends StatelessWi
         Row(
           spacing: 6,
           children: [
-            const Icon(Icons.build_circle_outlined, size: 17, color: Colors.black45),
+            const Icon(
+              Icons.build_circle_outlined,
+              size: 17,
+              color: Colors.black45,
+            ),
             Text(
               'Ближайшее обслуживание',
-              style: theme.textTheme.titleSmall?.copyWith(color: Colors.black87, fontWeight: FontWeight.w600),
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: Colors.black87,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: CarItemWidget._sectionColor, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(
+            color: CarItemWidget._sectionColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 10,
@@ -201,7 +261,11 @@ class const _UpcomingServices({required final CarModel car}) extends StatelessWi
                     MetaChip(
                       icon: Icons.speed_rounded,
                       label: '${e.leftOdo.format()} км',
-                      color: nextODOColor(carOdo: car.odo, odo: e.odo, leftOdo: e.leftOdo),
+                      color: nextODOColor(
+                        carOdo: car.odo,
+                        odo: e.odo,
+                        leftOdo: e.leftOdo,
+                      ),
                     ),
                     //RemainingOdoBadge(
                     //  leftOdo: e.leftOdo,
@@ -224,11 +288,13 @@ class const _UpcomingServices({required final CarModel car}) extends StatelessWi
 
 enum _CarAction() {
   pdf,
+  publish,
   edit,
   delete,
 }
 
-class const _CarActionsMenu({required final CarModel car}) extends StatelessWidget {
+class const _CarActionsMenu({required final CarModel car})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<_CarAction>(
@@ -237,6 +303,8 @@ class const _CarActionsMenu({required final CarModel car}) extends StatelessWidg
         switch (action) {
           case .pdf:
             context.read<CarsCubit>().downloadPDF(car);
+          case .publish:
+            showCarPublicDialog(context, car);
           case .edit:
             context.read<CarsCubit>().openFormEditCar(car);
           case .delete:
@@ -247,12 +315,29 @@ class const _CarActionsMenu({required final CarModel car}) extends StatelessWidg
         PopupMenuItem(
           value: .pdf,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: const Row(spacing: 12, children: [Icon(Icons.picture_as_pdf_outlined), Text('Скачать PDF')]),
+          child: const Row(
+            spacing: 12,
+            children: [
+              Icon(Icons.picture_as_pdf_outlined),
+              Text('Скачать PDF'),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          value: .publish,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: const Row(
+            spacing: 12,
+            children: [Icon(Icons.public_rounded), Text('Публикация')],
+          ),
         ),
         PopupMenuItem(
           value: .edit,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: const Row(spacing: 12, children: [Icon(Icons.edit_outlined), Text('Изменить')]),
+          child: const Row(
+            spacing: 12,
+            children: [Icon(Icons.edit_outlined), Text('Изменить')],
+          ),
         ),
         PopupMenuItem(
           value: .delete,

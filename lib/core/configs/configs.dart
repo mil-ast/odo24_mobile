@@ -9,6 +9,8 @@ abstract final class AppConfig() {
   static const email = 'odo24@yandex.ru';
   static const gitlabURL = 'https://github.com/mil-ast/odo24_mobile';
   static const siteURL = 'https://odo24.ru';
+
+  static String publicCarURL(String token) => '$siteURL/car/$token';
   static const donateURL = 'https://pay.cloudtips.ru/p/b3b8a6c6';
   static const sendEmailDuration = Duration(seconds: 30);
 }
