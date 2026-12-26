@@ -4,10 +4,13 @@ import 'package:odo24_mobile/features/cars/bloc/cars_states.dart';
 import 'package:odo24_mobile/features/cars/data/cars_repository.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_create_request_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
+import 'package:odo24_mobile/features/cars/data/models/car_public_state_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.dart';
 
-class CarsCubit({required final ICarsRepository _carsRepository, required final MethodChannel _methodChannel})
-    extends Cubit<CarsState> {
+class CarsCubit({
+  required final ICarsRepository _carsRepository,
+  required final MethodChannel _methodChannel,
+}) extends Cubit<CarsState> {
   /// Последнее состояние со списком авто: нужно, чтобы корректно вернуться
   /// к нему после закрытия диалога без изменений.
   CarsState _lastLoadedState = CarsState.ready();
@@ -105,6 +108,12 @@ class CarsCubit({required final ICarsRepository _carsRepository, required final 
     } catch (e) {
       emit(CarsState.failure(e));
     }
+  }
+
+  Future<CarPublicStateModel> setPublic(int carID, bool enabled) async {
+    final state = await _carsRepository.setPublic(carID, enabled);
+    await getAllCars();
+    return state;
   }
 
   Future<void> delete(CarModel car) async {

@@ -5,6 +5,7 @@ import 'package:odo24_mobile/core/app_exception.dart';
 import 'package:odo24_mobile/core/http/response_handler.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_create_request_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_model.dart';
+import 'package:odo24_mobile/features/cars/data/models/car_public_state_model.dart';
 import 'package:odo24_mobile/features/cars/data/models/car_update_request_model.dart';
 
 abstract interface class ICarsDataProvider() {
@@ -12,11 +13,13 @@ abstract interface class ICarsDataProvider() {
   Future<CarModel?> create(CarCreateRequestModel body);
   Future<void> update(CarUpdateRequestModel body);
   Future<void> updateODO(int carID, int odo);
+  Future<CarPublicStateModel> setPublic(int carID, bool enabled);
   Future<void> delete(int carID);
   Future<Uint8List> getPDF(int carID);
 }
 
-class CarsDataProvider({required final Client _httpClient}) implements ICarsDataProvider {
+class CarsDataProvider({required final Client _httpClient})
+    implements ICarsDataProvider {
   @override
   Future<List<CarModel>> getMyCars() async {
     final api = _httpClient.get(Uri(path: '/api/cars_v2'));
@@ -44,7 +47,26 @@ class CarsDataProvider({required final Client _httpClient}) implements ICarsData
 
   @override
   Future<void> updateODO(int carID, int odo) async {
-    await _httpClient.put(Uri(path: '/api/cars/$carID/update_odo'), body: {'odo': odo});
+    await _httpClient.put(
+      Uri(path: '/api/cars/$carID/update_odo'),
+      body: {'odo': odo},
+    );
+  }
+
+  @override
+  Future<CarPublicStateModel> setPublic(int carID, bool enabled) async {
+    final api = _httpClient.put(
+      Uri(path: '/api/cars/$carID/public'),
+      body: {'enabled': enabled},
+    );
+    final json = await ResponseHandler.parseJSON(api);
+    if (json == null) {
+      throw AppNetworkException(
+        'CarSetPublicError',
+        'Не удалось изменить публичный доступ',
+      );
+    }
+    return CarPublicStateModel.fromJson(json);
   }
 
   @override
@@ -54,7 +76,10 @@ class CarsDataProvider({required final Client _httpClient}) implements ICarsData
 
   @override
   Future<Uint8List> getPDF(int carID) async {
-    final response = await _httpClient.get(Uri(path: '/api/$carID/get_pdf'), headers: {'accept': 'application/pdf'});
+    final response = await _httpClient.get(
+      Uri(path: '/api/$carID/get_pdf'),
+      headers: {'accept': 'application/pdf'},
+    );
 
     if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
       throw AppNetworkException(
